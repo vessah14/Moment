@@ -282,32 +282,28 @@ function SectionHead({ eyebrow, title, ornament }) {
 function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
   const [active, setActive] = useState(0)
   const total = items.length
-  const count = Math.min(total, 5) // nombre de slots visibles (max 5)
   const autoRef = useRef(null)
   const touchRef = useRef({ startX: 0, startY: 0, moving: false })
 
   // Auto-play : avance toutes les 2 secondes (pausé en mode éditeur)
   useEffect(() => {
     if (editable || total <= 1) return
-    autoRef.current = setInterval(() => {
-      setActive((a) => (a + 1) % total)
-    }, 2000)
-    return () => clearInterval(autoRef.current)
+    const id = setInterval(() => setActive((a) => (a + 1) % total), 2000)
+    autoRef.current = id
+    return () => clearInterval(id)
   }, [total, editable])
 
   // Pause l'auto-play quand l'utilisateur interagit, reprend après 4 s
   const pauseAuto = () => {
-    if (autoRef.current) clearInterval(autoRef.current)
+    clearInterval(autoRef.current)
+    clearTimeout(autoRef.current)
     if (editable || total <= 1) return
     autoRef.current = setTimeout(() => {
-      autoRef.current = setInterval(() => {
-        setActive((a) => (a + 1) % total)
-      }, 2000)
+      autoRef.current = setInterval(() => setActive((a) => (a + 1) % total), 2000)
     }, 4000)
   }
 
-  // Nettoyage du timer au démontage
-  useEffect(() => () => clearInterval(autoRef.current), [])
+  useEffect(() => () => { clearInterval(autoRef.current); clearTimeout(autoRef.current) }, [])
 
   // Navigation clavier
   useEffect(() => {
@@ -328,7 +324,6 @@ function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
     if (!touchRef.current.moving) return
     const dx = e.touches[0].clientX - touchRef.current.startX
     const dy = Math.abs(e.touches[0].clientY - touchRef.current.startY)
-    // Si le geste est plus vertical que horizontal, laisser le scroll normal
     if (dy > Math.abs(dx)) { touchRef.current.moving = false; return }
     if (Math.abs(dx) > 30) e.preventDefault()
   }
@@ -342,8 +337,21 @@ function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
     else setActive((a) => (a - 1 + total) % total)
   }
 
-  // Les positions visibles autour de l'actif : [-2, -1, 0, +1, +2]
-  const slots = Array.from({ length: count }, (_, k) => k - Math.floor(count / 2))
+  // Indices : [précédent, actif, suivant]
+  const prevIdx = (active - 1 + total) % total
+  const nextIdx = (active + 1) % total
+  const cards = total >= 3
+    ? [
+        { idx: prevIdx, pos: 'left' },
+        { idx: active, pos: 'center' },
+        { idx: nextIdx, pos: 'right' },
+      ]
+    : total === 2
+      ? [
+          { idx: prevIdx, pos: 'left' },
+          { idx: active, pos: 'center' },
+        ]
+      : [{ idx: 0, pos: 'center' }]
 
   return (
     <div
@@ -354,26 +362,13 @@ function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
       onTouchEnd={onTouchEnd}
     >
       <div className="arch-track">
-        {slots.map((offset) => {
-          const idx = ((active + offset) % total + total) % total
+        {cards.map(({ idx, pos }) => {
           const item = items[idx]
-          const isCenter = offset === 0
-          // arc : inclinaison et translation verticale en fonction du décalage
-          const rot = offset * 8            // degrés de rotation (réduit pour mieux voir)
-          const ty = Math.abs(offset) * 18  // descente en px (arc)
-          const scale = isCenter ? 1 : 1 - Math.abs(offset) * 0.1
-          const opacity = isCenter ? 1 : Math.abs(offset) === 1 ? 0.85 : 0.55
-          const zIndex = count - Math.abs(offset)
-          const style = {
-            transform: `rotate(${rot}deg) translateY(${ty}px) scale(${scale})`,
-            zIndex,
-            opacity,
-          }
+          const isCenter = pos === 'center'
           return (
             <div
               key={item.id}
-              className={`arch-item${isCenter ? ' arch-active' : ''}`}
-              style={style}
+              className={`arch-item arch-${pos}`}
               onClick={() => {
                 pauseAuto()
                 if (!isCenter) { setActive(idx); return }

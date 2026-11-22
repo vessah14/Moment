@@ -245,39 +245,48 @@
 .tbft .map { width: 100%; min-height: 280px; height: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2) }
 
 /* ---------- Arch Image Carousel (galerie) ---------- */
-.tbft .arch-carousel { display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 1rem 0 2rem; touch-action: pan-y; -webkit-user-select: none; user-select: none }
+.tbft .arch-carousel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1rem 0 2rem; touch-action: pan-y; -webkit-user-select: none; user-select: none }
 .tbft .arch-track {
-  position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  height: clamp(260px, 50vw, 420px);
+  gap: clamp(10px, 2vw, 20px);
   width: 100%;
-  overflow: visible;
+  padding: 1.5rem 0;
 }
+/* --- Carte de base (gauche / droite) --- */
 .tbft .arch-item {
-  position: absolute;
-  width: clamp(160px, 30vw, 280px);
+  flex: 0 0 clamp(110px, 25vw, 220px);
   aspect-ratio: 3 / 4;
   border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
   background: var(--surface-2);
   box-shadow: var(--shadow);
+  opacity: 0.65;
+  transform: scale(0.88) translateY(14px);
   transition:
-    transform 0.55s cubic-bezier(.22, 1, .36, 1),
+    transform 0.5s cubic-bezier(.22, 1, .36, 1),
     box-shadow 0.4s ease,
-    opacity 0.45s ease,
-    z-index 0s;
+    opacity 0.4s ease;
 }
 .tbft .arch-item img,
 .tbft .arch-item .art-svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease-out) }
-.tbft .arch-item:not(.arch-active):hover img { transform: scale(1.04) }
-.tbft .arch-active {
+.tbft .arch-item:hover img { transform: scale(1.04) }
+/* --- Carte gauche : légère rotation --- */
+.tbft .arch-left { transform: scale(0.88) translateY(14px) rotate(-4deg) }
+/* --- Carte droite : légère rotation inverse --- */
+.tbft .arch-right { transform: scale(0.88) translateY(14px) rotate(4deg) }
+/* --- Carte centrale : plus grande, en avant --- */
+.tbft .arch-center {
+  flex: 0 0 clamp(150px, 35vw, 300px);
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  z-index: 2;
   box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45), 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent);
   cursor: zoom-in;
 }
-.tbft .arch-active:hover img { transform: scale(1.03) }
+.tbft .arch-center:hover img { transform: scale(1.03) }
 .tbft .arch-caption {
   position: absolute;
   bottom: 0; left: 0; right: 0;
