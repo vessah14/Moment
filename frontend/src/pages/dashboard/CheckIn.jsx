@@ -117,7 +117,8 @@ function ScanResult ({ result }) {
           g.seats > 1 && `${g.seats} places`
         ]
           .filter(Boolean)
-          .join(' · ')
+          // Un nœud texte par morceau : la traduction anglaise reconnaît chacun séparément.
+          .map((part, i) => <span key={i}>{i > 0 && ' · '}{part}</span>)
   return (
     <div
       key={`${result.kind}-${g?.id ?? ''}-${g?.checkedInAt ?? ''}`}

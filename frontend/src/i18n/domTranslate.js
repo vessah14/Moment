@@ -59,7 +59,8 @@ export function translateText(raw) {
       const vars = {}
       p.names.forEach((name, i) => {
         const value = m[i + 1]
-        vars[name] = dict[normalize(value)] ?? value
+        // Le morceau peut être lui-même une phrase à trous (« 3 invités ajoutés · 2 doublons… »).
+        vars[name] = dict[normalize(value)] ?? translateText(value)?.trim() ?? value
       })
       en = p.en.replace(VAR, (whole, name) => (vars[name] !== undefined ? vars[name] : whole))
       break
