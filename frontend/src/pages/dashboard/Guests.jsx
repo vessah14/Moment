@@ -477,7 +477,7 @@ export default function Guests() {
   return (
     <DashboardLayout>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold text-ink">Invités</h1>
           <div className="mt-1.5 flex flex-wrap items-center gap-3">
             <select
@@ -486,7 +486,7 @@ export default function Guests() {
                 setSelectedEventId(e.target.value)
                 setSelected(new Set())
               }}
-              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink outline-none focus:border-brand-purple"
+              className="max-w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink outline-none focus:border-brand-purple"
             >
               {events.map((ev) => (
                 <option key={ev.id} value={ev.id}>
@@ -634,12 +634,12 @@ export default function Guests() {
               </select>
             </label>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <input
               value={newGroupName}
               onChange={(e) => setNewGroupName(e.target.value)}
               placeholder="Nouveau groupe (ex: Famille)"
-              className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-brand-purple"
+              className="min-w-[140px] flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-brand-purple"
             />
             <button
               type="button"
@@ -676,15 +676,15 @@ export default function Guests() {
       </Dialog>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="relative w-full sm:w-56">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-faint" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Rechercher un invité"
-              className="w-56 rounded-lg border border-border bg-surface py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-faint outline-none focus:border-brand-purple"
+              className="w-full rounded-lg border border-border bg-surface py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-faint outline-none focus:border-brand-purple"
             />
           </div>
           {FILTERS.map((f) => (
@@ -692,7 +692,7 @@ export default function Guests() {
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 sm:text-sm ${
                 filter === f
                   ? 'bg-[linear-gradient(92deg,_var(--color-brand-indigo),_var(--color-brand-purple))] text-white'
                   : 'border border-border text-muted hover:border-faint hover:text-ink'
@@ -706,7 +706,7 @@ export default function Guests() {
               value={groupFilter}
               onChange={(e) => setGroupFilter(e.target.value)}
               aria-label="Filtrer par groupe"
-              className="rounded-full border border-border bg-surface px-4 py-2 text-sm text-ink outline-none focus:border-brand-purple"
+              className="max-w-full rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-ink outline-none focus:border-brand-purple sm:px-4 sm:py-2 sm:text-sm"
             >
               <option value="">Tous les groupes</option>
               {groups.map((g) => (
@@ -745,13 +745,13 @@ export default function Guests() {
                 </div>
                 <StatusBadge status={guestStatusLabel(guest.status)} />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pl-7 text-xs text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted sm:pl-7">
                 <span>{groupNameById(guest.groupId)}</span>
                 <InvitationStatus guest={guest} published={eventPublished} />
                 <span>{accompanyingByGuest[guest.id] ?? '–'} accompagnant(s)</span>
                 {hasExtra && <span>Cocktail : {guest.extra === true ? 'oui' : guest.extra === false ? 'non' : '—'}</span>}
               </div>
-              <div className="flex justify-end gap-1 pl-7">
+              <div className="flex justify-end gap-1 sm:pl-7">
                 {guest.email && !guest.invitationPending && (
                   <button
                     type="button"
@@ -921,12 +921,12 @@ export default function Guests() {
         </div>
 
         {!loading && (
-          <div className="border-t border-border-soft px-6 py-3">
+          <div className="border-t border-border-soft px-4 py-3 sm:px-6">
             <Pagination pagination={pagination} label="invités" />
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-4 text-sm">
             <span className="text-muted">{selected.size} sélectionné</span>
             {selected.size > 0 && (
