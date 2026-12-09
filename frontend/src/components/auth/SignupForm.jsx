@@ -88,7 +88,7 @@ export default function SignupForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="text-sm font-medium text-ink">{t("Prénom")}</span>
             <input

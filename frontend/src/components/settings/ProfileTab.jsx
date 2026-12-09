@@ -118,8 +118,8 @@ export default function ProfileTab() {
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-4">
-        <label className="block col-span-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="block sm:col-span-2">
           <span className="text-sm font-medium text-ink">Nom complet</span>
           <input
             type="text"

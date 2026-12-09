@@ -326,7 +326,14 @@ function useWizardDraft(enabled) {
 function PhoneFrame({ theme, name, essai }) {
   const [scale, setScale] = useState(1)
   useEffect(() => {
-    const fit = () => setScale(Math.min(1, (window.innerHeight - 120) / (PHONE.height + 28)))
+    const fit = () =>
+      setScale(
+        Math.min(
+          1,
+          (window.innerHeight - 120) / (PHONE.height + 28),
+          (window.innerWidth - 32) / (PHONE.width + 28),
+        ),
+      )
     fit()
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)

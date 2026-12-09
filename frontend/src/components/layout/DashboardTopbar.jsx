@@ -116,7 +116,7 @@ export default function DashboardTopbar({ onMenuClick }) {
                 onClick={() => setNotifOpen(false)}
                 className="fixed inset-0 z-40 cursor-default"
               />
-              <div className="absolute top-full right-0 z-50 mt-3 w-72 rounded-xl border border-border-soft bg-panel p-3 shadow-xl">
+              <div className="absolute top-full right-0 z-50 mt-3 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border-soft bg-panel p-3 shadow-xl">
                 <div className="flex items-center justify-between px-2 pb-2">
                   <p className="text-xs font-semibold tracking-wider text-faint uppercase">Notifications</p>
                   {unreadCount > 0 && <span className="text-[11px] text-brand-purple">{unreadCount} non lue(s)</span>}

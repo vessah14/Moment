@@ -99,8 +99,8 @@ export default function SessionsTab({ sessions, speakers, onAdd, onRemove }) {
         </form>
       )}
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-border-soft bg-surface">
-        <table className="w-full text-left text-sm">
+      <div className="mt-5 overflow-x-auto rounded-2xl border border-border-soft bg-surface">
+        <table className="w-full min-w-[540px] text-left text-sm">
           <thead>
             <tr className="border-b border-border-soft text-xs tracking-wider text-faint uppercase">
               <th className="px-6 py-3 font-medium">Heure</th>

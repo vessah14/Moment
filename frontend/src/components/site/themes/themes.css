@@ -245,18 +245,18 @@
 .tbft .map { width: 100%; min-height: 280px; height: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2) }
 
 /* ---------- Arch Image Carousel (galerie) ---------- */
-.tbft .arch-carousel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1rem 0 2rem; touch-action: pan-y; -webkit-user-select: none; user-select: none }
+.tbft .arch-carousel { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1rem 0 2rem; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none }
 .tbft .arch-track {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 2vw, 20px);
+  gap: clamp(8px, 2vw, 20px);
   width: 100%;
   padding: 1.5rem 0;
 }
 /* --- Carte de base (gauche / droite) --- */
 .tbft .arch-item {
-  flex: 0 0 clamp(110px, 25vw, 220px);
+  flex: 0 0 clamp(84px, 22vw, 220px);
   aspect-ratio: 3 / 4;
   border-radius: var(--radius);
   overflow: hidden;
@@ -279,7 +279,7 @@
 .tbft .arch-right { transform: scale(0.88) translateY(14px) rotate(4deg) }
 /* --- Carte centrale : plus grande, en avant --- */
 .tbft .arch-center {
-  flex: 0 0 clamp(150px, 35vw, 300px);
+  flex: 0 0 clamp(136px, 36vw, 300px);
   opacity: 1;
   transform: scale(1) translateY(0);
   z-index: 2;

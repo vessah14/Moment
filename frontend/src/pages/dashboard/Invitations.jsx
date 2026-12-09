@@ -244,13 +244,13 @@ export default function Invitations () {
         </label>
         <div>
           <span className='text-sm font-medium text-ink'>Canal d'envoi</span>
-          <div className='mt-2 grid grid-cols-3 gap-3'>
+          <div className='mt-2 grid grid-cols-3 gap-2 sm:gap-3'>
             {CHANNELS.map(c => (
               <button
                 key={c}
                 type='button'
                 onClick={() => setChannel(c)}
-                className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition ${
+                className={`rounded-lg border px-2 py-2.5 text-xs font-medium transition sm:px-4 sm:text-sm ${
                   channel === c
                     ? 'border-brand-purple bg-brand-purple/10 text-ink'
                     : 'border-border text-muted hover:border-faint'

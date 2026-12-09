@@ -45,7 +45,7 @@ export default function ActivityDetailPanel({ activity, rooms, onSave }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <p className="text-[11px] font-semibold tracking-wider text-faint uppercase">
             Horaire
