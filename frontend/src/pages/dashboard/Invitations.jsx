@@ -147,7 +147,7 @@ export default function Invitations () {
   )
   const selectedGuest = selectedGuestId
     ? shareGuests.find(guest => guest.id === selectedGuestId) ?? null
-    : shareGuests[0] ?? null
+    : null
   const personalizedPreview = selectedGuest
     ? personalizeMessage(message, selectedGuest, previewEvent, window.location.origin)
     : ''
@@ -210,7 +210,10 @@ export default function Invitations () {
           </Link>
           <select
             value={selectedEventId}
-            onChange={e => setSelectedEventId(e.target.value)}
+            onChange={e => {
+              setSelectedEventId(e.target.value)
+              setSelectedGuestId('')
+            }}
             className='rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-brand-purple'
           >
             {events.map(ev => (
@@ -294,7 +297,14 @@ export default function Invitations () {
             className='mt-2 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-purple'
           >
             <option value=''>Choisir un invité...</option>
-            {shareGuests.map(guest => <option key={guest.id} value={guest.id}>{sentIds.has(guest.id) ? '✓ ' : ''}{guest.fullName}</option>)}
+            {shareGuests.map(guest => {
+              const contact = channel === 'E-mail' ? guest.email : guest.phone
+              return (
+                <option key={guest.id} value={guest.id}>
+                  {sentIds.has(guest.id) ? '✓ ' : ''}{guest.fullName}{contact ? ` (${contact})` : ''}
+                </option>
+              )
+            })}
           </select>
           {selectedGuestId && !selectedGuest && (
             <p className='mt-2 text-xs text-danger'>
@@ -302,13 +312,21 @@ export default function Invitations () {
             </p>
           )}
           <p className='mt-2 rounded-lg bg-surface-2 p-3 text-sm text-muted'>
-            {personalizedPreview || 'Aucun invité éligible dans cette audience pour afficher un aperçu.'}
+            {personalizedPreview ||
+              (shareGuests.length === 0
+                ? 'Aucun invité éligible dans cette audience pour afficher un aperçu.'
+                : 'Choisissez un invité dans la liste ci-dessus pour voir son message et l’envoyer.')}
           </p>
           {locationResult?.eventId === selectedEventId && locationResult.error && (
             <p className='mt-2 text-xs text-danger'>Le lieu n'a pas pu être chargé pour l'aperçu.</p>
           )}
           {channel !== 'E-mail' && selectedGuest && (
             <div className='mt-3 space-y-2'>
+              {selectedGuest.phone && (
+                <p className='text-xs text-muted'>
+                  Numéro sélectionné : <span className='font-mono font-medium text-ink'>{selectedGuest.phone}</span>
+                </p>
+              )}
               {shareUrl ? (
                 <a
                   href={shareUrl}
