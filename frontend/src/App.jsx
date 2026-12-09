@@ -143,7 +143,7 @@ function App () {
           />
           <Route path='/invitation/:code' element={<GuestInvitation />} />
           <Route path='/cadeaux/:code' element={<GiftRegistryPublic />} />
-          <Route path='/e/:slug/inscription' element={<PublicGuestRegistration />} />
+          <Route path='/e/:slug/inscription' element={<><MiniSite /><PublicGuestRegistration /></>} />
           <Route path='/e/:slug' element={<MiniSite />} />
           <Route path='/e/:slug/mur' element={<EventWall />} />
           <Route path='/e/:slug/projection' element={<EventWall />} />

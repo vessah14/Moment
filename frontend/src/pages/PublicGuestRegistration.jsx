@@ -1,14 +1,19 @@
-import { Check, Users } from 'lucide-react'
+import { Check, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getPublicSite, registerPublicGuest } from '../api/publicEvents'
-import EventLoader from '../components/site/EventLoader'
 import Button from '../components/ui/Button'
 import { formatEventDate } from '../utils/eventStatus'
 import { useSeo } from '../utils/seo'
 
+// Affiché par-dessus le site de l'événement (route /e/:slug/inscription) : l'invité voit
+// d'abord l'événement, puis le formulaire s'ouvre en fenêtre.
+const OPEN_DELAY_MS = 1200
+
 export default function PublicGuestRegistration() {
   const { slug } = useParams()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
   const [site, setSite] = useState(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -42,6 +47,20 @@ export default function PublicGuestRegistration() {
     }
   }, [slug])
 
+  useEffect(() => {
+    if (loading) return undefined
+    const timer = setTimeout(() => setOpen(true), OPEN_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [loading])
+
+  const eventPath = `/e/${encodeURIComponent(slug)}`
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && navigate(eventPath)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, navigate, eventPath])
+
   const event = site?.event
   useSeo({
     title: event?.name ? `Inscription · ${event.name}` : 'Inscription à un événement',
@@ -70,15 +89,25 @@ export default function PublicGuestRegistration() {
     }
   }
 
-  if (loading) return <EventLoader slug={slug} />
+  if (!open) return null
 
   return (
-    <main className="min-h-svh bg-bg px-4 py-10 text-ink sm:py-16">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Inscription à l’événement"
+      className="fixed inset-0 z-[200] overflow-y-auto bg-black/50 px-4 py-10 text-ink backdrop-blur-sm sm:py-16"
+      onClick={(e) => e.target === e.currentTarget && navigate(eventPath)}
+    >
       <div className="mx-auto max-w-xl">
-        <Link to={`/e/${encodeURIComponent(slug)}`} className="text-sm font-semibold text-brand-purple hover:underline">
-          ← Retour à l’événement
-        </Link>
-        <section className="mt-5 rounded-3xl border border-border-soft bg-surface p-5 shadow-sm sm:p-8">
+        <section className="relative rounded-3xl border border-border-soft bg-surface p-5 shadow-xl sm:p-8">
+          <Link
+            to={eventPath}
+            aria-label="Fermer"
+            className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-bg hover:text-ink"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Link>
           {loadError ? (
             <div className="py-8 text-center">
               <p className="text-lg font-bold">{loadError}</p>
@@ -96,7 +125,7 @@ export default function PublicGuestRegistration() {
               {form.whatsAppRemindersConsent && (
                 <p className="mt-3 text-sm text-muted">Votre accord pour les rappels WhatsApp est enregistré.</p>
               )}
-              <Button as={Link} to={`/e/${encodeURIComponent(slug)}`} variant="outline" className="mt-6">
+              <Button as={Link} to={eventPath} variant="outline" className="mt-6">
                 Retour à l’événement
               </Button>
             </div>
@@ -105,7 +134,7 @@ export default function PublicGuestRegistration() {
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-purple/10 text-brand-purple">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h1 className="mt-4 text-2xl font-bold">Inscrivez-vous à {event?.name}</h1>
+              <h1 className="mt-4 pr-8 text-2xl font-bold">Inscrivez-vous à {event?.name}</h1>
               {event?.eventDate && (
                 <p className="mt-1 text-sm text-muted">{formatEventDate(event.eventDate)}</p>
               )}
@@ -194,6 +223,6 @@ export default function PublicGuestRegistration() {
           )}
         </section>
       </div>
-    </main>
+    </div>
   )
 }
