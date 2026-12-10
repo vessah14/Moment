@@ -206,6 +206,7 @@ A night palette lit by electric purple and a sunset gradient, with champagne gol
 - **Dashboard:** a 256px sticky sidebar from `lg` (collapsible to icons), turning into a slide-in drawer with a dark overlay below `lg`. Content padding is 16px on phone and 32px from `sm`.
 - **Two-column tools:** list plus side panel (`1fr 320px`) from `lg`, with the side panel sticky.
 - **Rhythm:** 4px base. Common gaps are 8, 12, 16, 24 and 32px; card padding is 20 or 24px; sections on marketing pages use 80px vertical padding.
+- **Small phones first:** every screen must work on an iPhone 7/8: 375 × 667 px, about 553 px high with Safari's bars, iOS 15. Check at 375 × 553 and 320 × 568: no sideways scroll, main action reachable, no floating element over a button, fields at 16 px or more, touch targets of 44 px.
 - **Responsive guards:** grid and flex children may shrink (`min-width: 0`), selects are capped to the viewport, long headings wrap. Dialogs become bottom sheets on phone.
 
 ## Elevation & Depth

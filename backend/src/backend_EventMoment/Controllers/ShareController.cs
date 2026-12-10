@@ -99,6 +99,20 @@ namespace backend_EventMoment.Controllers
             return Html(200, RedirectPage(title, description, eventUrl, shareUrl, image, eventUrl, imageType: cover == null ? "image/png" : "image/jpeg"));
         }
 
+        // Même principe pour un lien de vœux (/voeux/{slug}) : « Envoie tes vœux à Grace ».
+        [HttpGet("share/voeux/{slug}")]
+        public async Task<IActionResult> Wishes(string slug, [FromServices] WishService wishes)
+        {
+            var site = (_config["Frontend:BaseUrl"] ?? "http://localhost:5173").TrimEnd('/');
+            var page = IsValidSlug(slug) ? await wishes.GetPublicAsync(slug) : null;
+            if (page == null)
+                return Html(404, RedirectPage("Lien de vœux introuvable · TBF Moment", "Ce lien de vœux n'existe pas ou n'est plus ouvert.", site + "/", null, null, site + "/"));
+
+            var url = $"{site}/voeux/{slug}";
+            return Html(200, RedirectPage($"Envoie tes vœux à {page.DisplayName}", "Écris-lui un petit mot, signé ou anonyme. Sans compte.",
+                url, url, $"{site}/og-image.png", url, imageType: "image/png"));
+        }
+
         // Couverture allégée (1200 × 630, JPEG) servie aux robots d'aperçu à la place de la
         // photo d'origine. Couverture illisible ou injoignable : l'affiche générée la remplace.
         [HttpGet("share/e/{slug}/cover.jpg")]
@@ -318,7 +332,7 @@ namespace backend_EventMoment.Controllers
             html.Append($"<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\"{E(title)}\"><meta name=\"twitter:description\" content=\"{E(description)}\">");
             html.Append($"<meta http-equiv=\"refresh\" content=\"0;url={E(target)}\">");
             html.Append("</head><body style=\"font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem\">");
-            html.Append($"<p>{E(title)}</p><p><a href=\"{E(target)}\">Ouvrir le site de l'événement</a></p>");
+            html.Append($"<p>{E(title)}</p><p><a href=\"{E(target)}\">Ouvrir la page</a></p>");
             html.Append("</body></html>");
             return html.ToString();
         }

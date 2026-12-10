@@ -272,6 +272,7 @@ builder.Services.AddScoped<IEventLocationService, EventLocationService>();
 builder.Services.AddScoped<IEventBlockService, EventBlockService>();
 builder.Services.AddScoped<IEventStatsService, EventStatsService>();
 builder.Services.AddScoped<IGuestBookService, GuestBookService>();
+builder.Services.AddScoped<WishService>();
 builder.Services.AddScoped<ISeatingService, SeatingService>();
 builder.Services.AddScoped<IGiftRegistryService, GiftRegistryService>();
 builder.Services.AddScoped<ITicketingService, TicketingService>();

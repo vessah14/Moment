@@ -47,6 +47,10 @@ namespace backend_EventMoment.Data
         // Livre d'or
         public DbSet<GuestBookEntry> GuestBookEntries { get; set; }
 
+        // Lien de vœux
+        public DbSet<WishPage> WishPages { get; set; }
+        public DbSet<Wish> Wishes { get; set; }
+
         // Plan de table
         public DbSet<EventTable> EventTables { get; set; }
         public DbSet<SeatingAssignment> SeatingAssignments { get; set; }
@@ -542,6 +546,13 @@ namespace backend_EventMoment.Data
                 .WithMany()
                 .HasForeignKey(n => n.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // -----------------------------------------------------------
+            // Lien de vœux
+            // -----------------------------------------------------------
+            modelBuilder.Entity<WishPage>().HasQueryFilter(p => p.OrganizerId == CurrentOrganizerId);
+            modelBuilder.Entity<WishPage>().HasIndex(p => p.Slug).IsUnique();
+            modelBuilder.Entity<Wish>().HasQueryFilter(w => w.OrganizerId == CurrentOrganizerId);
         }
     }
 }

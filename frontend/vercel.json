@@ -31,10 +31,21 @@
       "dest": "https://api.tbfmoment.com/share/e/$1"
     },
     {
+      "src": "/voeux/([a-z0-9-]+)/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Pinterest|Snapchat).*"
+        }
+      ],
+      "dest": "https://api.tbfmoment.com/share/voeux/$1"
+    },
+    {
       "handle": "filesystem"
     },
     {
-      "src": "/(?:e|modeles|builder|cadeaux|invitation)/[^/]+/?",
+      "src": "/(?:e|modeles|builder|cadeaux|invitation|voeux)/[^/]+/?",
       "dest": "/index.html"
     },
     {

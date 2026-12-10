@@ -21,7 +21,8 @@ export function saveCookieConsent (choice) {
   }
 }
 
-export default function CookieConsent () {
+// Choix du visiteur ('accepted', 'refused') ou null tant que le bandeau est affiché.
+export function useCookieConsent () {
   const [choice, setChoice] = useState(readCookieConsent)
 
   useEffect(() => {
@@ -29,6 +30,12 @@ export default function CookieConsent () {
     window.addEventListener(CONSENT_EVENT, syncChoice)
     return () => window.removeEventListener(CONSENT_EVENT, syncChoice)
   }, [])
+
+  return choice
+}
+
+export default function CookieConsent () {
+  const choice = useCookieConsent()
 
   if (choice) return null
 

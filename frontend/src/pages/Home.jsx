@@ -12,6 +12,7 @@ import PricingTeaser from '../components/home/PricingTeaser'
 import Souvenirs from '../components/home/Souvenirs'
 import Testimonials from '../components/home/Testimonials'
 import Universes from '../components/home/Universes'
+import WishesPill from '../components/home/WishesPill'
 import { routeSeo } from '../data/seoRoutes'
 import { siteUrl, useSeo } from '../utils/seo'
 
@@ -39,6 +40,7 @@ export default function Home() {
       <PricingTeaser />
       <Faq />
       <FinalCta />
+      <WishesPill />
     </>
   )
 }

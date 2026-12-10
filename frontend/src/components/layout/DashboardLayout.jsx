@@ -39,7 +39,8 @@ export default function DashboardLayout({ children, focus = false }) {
         <DashboardSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="min-h-svh min-w-0 flex-1">
           <DashboardTopbar onMenuClick={() => setSidebarOpen(true)} />
-          <div className="px-4 py-6 sm:px-8 sm:py-8">
+          {/* Bas de page dégagé : le bouton « Remonter » ne couvre pas la dernière ligne. */}
+          <div className="px-4 pt-6 pb-20 sm:px-8 sm:pt-8">
             <EmailVerificationBanner />
             {children}
           </div>

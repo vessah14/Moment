@@ -58,6 +58,8 @@ const Support = lazy(() => import('./pages/Support'))
 const Templates = lazy(() => import('./pages/Templates'))
 const TemplateDemo = lazy(() => import('./pages/TemplateDemo'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
+const Wishes = lazy(() => import('./pages/dashboard/Wishes'))
+const WishPage = lazy(() => import('./pages/WishPage'))
 
 function SiteLayout ({ children }) {
   return (
@@ -143,6 +145,7 @@ function App () {
           />
           <Route path='/invitation/:code' element={<GuestInvitation />} />
           <Route path='/cadeaux/:code' element={<GiftRegistryPublic />} />
+          <Route path='/voeux/:slug' element={<WishPage />} />
           <Route path='/e/:slug/inscription' element={<><MiniSite /><PublicGuestRegistration /></>} />
           <Route path='/e/:slug' element={<MiniSite />} />
           <Route path='/e/:slug/mur' element={<EventWall />} />
@@ -241,6 +244,14 @@ function App () {
             element={
               <RequireAuth>
                 <GuestBook />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path='/dashboard/voeux'
+            element={
+              <RequireAuth>
+                <Wishes />
               </RequireAuth>
             }
           />

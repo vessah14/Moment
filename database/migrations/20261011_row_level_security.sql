@@ -59,7 +59,8 @@ DECLARE
     -- Tables rattachées directement à un organisateur.
     organizer_tables text[] := ARRAY[
         'events', 'external_logins', 'organizer_email_verifications', 'organizer_notification_settings',
-        'organizer_subscriptions', 'plan_upgrade_requests', 'platform_reviews', 'notchpay_payments'];
+        'organizer_subscriptions', 'plan_upgrade_requests', 'platform_reviews', 'notchpay_payments',
+        'wish_pages', 'wishes'];
     -- Tables rattachées à un événement.
     event_tables text[] := ARRAY[
         'conference_sessions', 'event_blocks', 'event_locations', 'event_reminders', 'event_stats_daily',

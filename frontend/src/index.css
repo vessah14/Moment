@@ -924,6 +924,17 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+/* Pastille des vœux (accueil) : un seul petit saut, 3 s après l'arrivée. */
+@keyframes wishes-pill-hop {
+  30% { transform: translateY(-12px); }
+  60% { transform: none; }
+  80% { transform: translateY(-5px); }
+}
+
+.wishes-pill {
+  animation: wishes-pill-hop 0.7s ease-out 3s 1;
+}
+
 /* Notification (ToastProvider) : arrive du bas. */
 @keyframes toast-in {
   from {
