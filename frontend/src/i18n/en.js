@@ -645,7 +645,7 @@ export default {
   "Le nom est requis.": "Name is required.",
   // Lien de vœux
   "Reçois tes vœux de Noël": "Get your Christmas wishes",
-  "Reçois tes vœux {year}": "Get your {year} wishes",
+  "Envoie tes vœux": "Send your wishes",
   "Bonne année {year}": "Happy New Year {year}",
   "Crée ton lien et mets-le en statut WhatsApp. Tes proches t'écrivent, signés ou anonymes, sans compte.": "Create your link and post it as your WhatsApp status. Your loved ones write to you, signed or anonymous, no account needed.",
   "Créer mon lien de vœux": "Create my wishes link",

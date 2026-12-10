@@ -931,8 +931,12 @@ body {
   80% { transform: translateY(-5px); }
 }
 
-.wishes-pill {
+.wishes-pill-hop {
   animation: wishes-pill-hop 0.7s ease-out 3s 1;
+}
+
+body:has(.wishes-pill) .back-to-top {
+  bottom: 5.5rem;
 }
 
 /* Notification (ToastProvider) : arrive du bas. */
