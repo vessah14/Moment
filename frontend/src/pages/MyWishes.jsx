@@ -5,6 +5,7 @@ import { blockWishAuthor, deleteWish, getMyWishes, markWishRead, reportWish, tha
 import { ConfirmDialog } from '../components/ui/Dialog'
 import BrandFields from '../components/wishes/BrandFields'
 import FestivePage from '../components/wishes/FestivePage'
+import GreetingForm from '../components/wishes/GreetingForm'
 import PrintOrder from '../components/wishes/PrintOrder'
 import { linkImage, recapImage, shareImage, wishImage, wishInvite } from '../components/wishes/storyImage'
 import { locale, t } from '../i18n'
@@ -56,7 +57,7 @@ export default function MyWishes() {
   const [page, setPage] = useState(null)
   const [wishes, setWishes] = useState([])
   const [loadError, setLoadError] = useState('')
-  const [sheet, setSheet] = useState(isNew ? { type: 'link' } : null) // link | wish (id) | recap | print
+  const [sheet, setSheet] = useState(isNew ? { type: 'link' } : null) // link | wish (id) | recap | print | greet | greeting
   const [image, setImage] = useState(null)
   const [favoriteId, setFavoriteId] = useState(() => readStored(FAVORITE_KEY, null))
   const [confirm, setConfirm] = useState(null) // delete | block
@@ -106,6 +107,7 @@ export default function MyWishes() {
       link: () => linkImage(base),
       recap: () => recapImage({ ...base, wishes, favorite }),
       wish: () => opened && wishImage({ ...base, wish: opened }),
+      greeting: () => wishImage({ ...base, wish: { message: page.greeting, authorName: page.displayName }, greeting: true }),
     }[sheet.type]
     draw?.()?.then((canvas) => !cancelled && setImage({ canvas, url: canvas.toDataURL('image/jpeg', 0.85) }))
     return () => {
@@ -130,6 +132,9 @@ export default function MyWishes() {
   const url = wishUrl(page.slug)
   const noel = page.theme === 'noel'
   const unread = wishes.filter((w) => !w.isRead).length
+  const greetingText = page.isBusiness
+    ? t('Nos vœux pour vous 🎁 {url}', { url })
+    : t('Mes vœux pour toi 🎁 Ouvre et réponds-moi : {url}', { url })
   const shareText = page.isBusiness
     ? `${wishInvite(page.theme, true, wishYear())} ${url}`
     : noel
@@ -191,9 +196,9 @@ export default function MyWishes() {
       }
     })
 
-  const share = (name) =>
+  const share = (name, message = shareText) =>
     attempt(async () => {
-      if ((await shareImage(image.canvas, name, shareText)) === 'downloaded')
+      if ((await shareImage(image.canvas, name, message)) === 'downloaded')
         setToast(t('Image enregistrée. Ajoute-la en statut avec ton lien 👆'))
     })
 
@@ -221,6 +226,8 @@ export default function MyWishes() {
     link: isNew ? t('Ton lien est prêt ! 🎉') : t('Partage ton lien'),
     recap: recapTitle,
     print: t('Imprime tes vœux 🖨️'),
+    greet: t('Mes vœux à mes proches ✍️'),
+    greeting: t('Tes vœux sont en ligne ! 🎉'),
     wish: opened && author(opened),
   }[sheet?.type]
 
@@ -230,11 +237,21 @@ export default function MyWishes() {
         <Sheet label={sheetTitle} onClose={closeSheet}>
           {sheet.type === 'print' ? (
             <PrintOrder wishes={wishes} onClose={closeSheet} />
+          ) : sheet.type === 'greet' ? (
+            <GreetingForm
+              page={page}
+              onChange={setPage}
+              onSaved={(saved) => {
+                setPage(saved)
+                setSheet({ type: 'greeting' })
+              }}
+              onClose={closeSheet}
+            />
           ) : (
             <>
               <h2 className="lv-title">{sheetTitle}</h2>
               <div className="lv-preview" translate="no">
-                {image && <img src={image.url} alt={opened ? opened.message : t("Aperçu de l'image")} />}
+                {image && <img src={image.url} alt={opened?.message ?? t("Aperçu de l'image")} />}
               </div>
               {sheet.type === 'wish' && (
                 <>
@@ -248,6 +265,13 @@ export default function MyWishes() {
                     <button type="button" className="danger" onClick={() => setConfirm('block')}>{t('⛔ Bloquer')}</button>
                     <button type="button" className="danger" onClick={() => setConfirm('delete')}>{t('🗑️ Supprimer')}</button>
                   </div>
+                </>
+              )}
+              {sheet.type === 'greeting' && (
+                <>
+                  <button type="button" className="lv-big" disabled={!image || busy} onClick={() => share('mes-voeux-tbf', greetingText)}>{t('📲 Mettre en statut ou story')}</button>
+                  <a className="lv-ghost" href={`https://wa.me/?text=${encodeURIComponent(greetingText)}`} target="_blank" rel="noopener noreferrer">{t('Envoyer à mes proches sur WhatsApp')}</a>
+                  <Link className="lv-link" to={`/v/${page.slug}`}>{t('Voir ma page')}</Link>
                 </>
               )}
               {sheet.type === 'link' && (
@@ -307,6 +331,14 @@ export default function MyWishes() {
         <button type="button" onClick={copyLink}>{t('Copier')}</button>
       </div>
       <button type="button" className="lv-big" onClick={() => setSheet({ type: 'link' })}>{t('📲 Partager mon lien')}</button>
+      <button type="button" className="lv-tile" onClick={() => setSheet({ type: 'greet' })}>
+        <span className="env" aria-hidden="true">✍️</span>
+        <span className="lv-grow">
+          <b>{page.greeting ? t('Mes vœux à mes proches') : t('Écrire mes vœux à mes proches')}</b>
+          {page.greeting ? <p translate="no">{page.greeting}</p> : <small>{t('Ton message et ta photo, en haut de ton lien')}</small>}
+        </span>
+        <span aria-hidden="true">›</span>
+      </button>
 
       {wishes.length === 0 ? (
         <div className="lv-ok">

@@ -50,6 +50,14 @@ namespace backend_EventMoment.Models
         [Column("color")]
         public string? Color { get; set; }
 
+        // Vœux du propriétaire à ses proches, en haut de la page publique.
+        [MaxLength(400)]
+        [Column("greeting")]
+        public string? Greeting { get; set; }
+
+        [Column("greeting_photo_url")]
+        public string? GreetingPhotoUrl { get; set; }
+
         [Column("created_at")]
         public DateTimeOffset CreatedAt { get; set; }
     }

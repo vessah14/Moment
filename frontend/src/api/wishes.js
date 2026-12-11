@@ -13,6 +13,12 @@ export const uploadWishLogo = (dataUrl) => {
   body.append('file', logoFile(dataUrl))
   return post('/page/logo', body)
 }
+export const uploadWishPhoto = (file) => {
+  const body = new FormData()
+  body.append('file', file)
+  return post('/page/photo', body)
+}
+export const deleteWishPhoto = () => apiFetch('/wishes/page/photo', { method: 'DELETE' })
 export const deleteWish = (id) => apiFetch(`/wishes/${id}`, { method: 'DELETE' })
 export const markWishRead = (id) => post(`/${id}/read`)
 export const thankWish = (id) => post(`/${id}/thank`)

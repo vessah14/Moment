@@ -3765,6 +3765,11 @@ END $$;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.wish_blocks, public.wish_page_reports, public.wish_print_orders TO app_admin;
 
+-- Vœux du propriétaire (migration 20261212_wish_greeting.sql)
+ALTER TABLE public.wish_pages
+    ADD COLUMN IF NOT EXISTS greeting           VARCHAR(400),
+    ADD COLUMN IF NOT EXISTS greeting_photo_url TEXT;
+
 
 --
 -- PostgreSQL database dump complete

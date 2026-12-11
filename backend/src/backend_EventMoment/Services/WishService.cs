@@ -124,39 +124,77 @@ namespace backend_EventMoment.Services
 
         public async Task<WishPageDto> UpdatePageAsync(UpdateWishPageDto dto, Guid organizerId)
         {
-            var page = await _context.WishPages.FirstOrDefaultAsync(p => p.OrganizerId == organizerId)
-                ?? throw new KeyNotFoundException("Lien de vœux introuvable.");
+            var page = await FindMyPageAsync(organizerId);
+            var greeting = dto.Greeting?.Trim();
+            // Affiché en public : mêmes règles que pour les vœux reçus.
+            if (WishFilter.Check(greeting, BlockedWords) is { } refusal)
+                throw new InvalidOperationException(refusal);
+            string? oldPhoto = null;
+            if (greeting == "")
+            {
+                oldPhoto = page.GreetingPhotoUrl;
+                page.Greeting = page.GreetingPhotoUrl = null;
+            }
+            else
+                page.Greeting = greeting ?? page.Greeting;
             page.IsOpen = dto.IsOpen ?? page.IsOpen;
             page.EmailAlerts = dto.EmailAlerts ?? page.EmailAlerts;
             page.Theme = dto.Theme ?? page.Theme;
             if (page.IsBusiness)
                 page.Color = dto.Color ?? page.Color;
             await _context.SaveChangesAsync();
+            await DeleteImageAsync(oldPhoto);
             return Map(page);
         }
 
-        // Image déjà validée et réduite (WishesController). L'ancien logo est effacé du stockage.
-        public async Task<WishPageDto> UpdateLogoAsync(IFormFile file, string extension, Guid organizerId)
+        // Images déjà validées et réduites (WishesController).
+        public Task<WishPageDto> UpdateLogoAsync(IFormFile file, string extension, Guid organizerId) =>
+            ReplaceImageAsync(file, extension, organizerId, p => p.IsBusiness, p => p.LogoUrl, (p, url) => p.LogoUrl = url);
+
+        public Task<WishPageDto> UpdatePhotoAsync(IFormFile file, string extension, Guid organizerId) =>
+            ReplaceImageAsync(file, extension, organizerId, _ => true, p => p.GreetingPhotoUrl, (p, url) => p.GreetingPhotoUrl = url);
+
+        public async Task<WishPageDto> DeletePhotoAsync(Guid organizerId)
+        {
+            var page = await FindMyPageAsync(organizerId);
+            var previous = page.GreetingPhotoUrl;
+            page.GreetingPhotoUrl = null;
+            await _context.SaveChangesAsync();
+            await DeleteImageAsync(previous);
+            return Map(page);
+        }
+
+        // L'ancienne image est effacée du stockage une fois la nouvelle enregistrée.
+        private async Task<WishPageDto> ReplaceImageAsync(IFormFile file, string extension, Guid organizerId,
+            Func<WishPage, bool> allowed, Func<WishPage, string?> get, Action<WishPage, string> set)
         {
             if (_uploads == null)
                 throw new InvalidOperationException("Le stockage d'images n'est pas disponible.");
-            var page = await _context.WishPages.FirstOrDefaultAsync(p => p.OrganizerId == organizerId && p.IsBusiness)
-                ?? throw new KeyNotFoundException("Lien de vœux introuvable.");
-            var previous = page.LogoUrl;
-            page.LogoUrl = await _uploads.SaveImageAsync(file, UploadFolder.Avatars, organizerId, extension);
+            var page = await FindMyPageAsync(organizerId);
+            if (!allowed(page))
+                throw new KeyNotFoundException("Lien de vœux introuvable.");
+            var previous = get(page);
+            var url = await _uploads.SaveImageAsync(file, UploadFolder.Avatars, organizerId, extension);
+            set(page, url);
             try
             {
                 await _context.SaveChangesAsync();
             }
             catch
             {
-                await _uploads.DeleteFileAsync(page.LogoUrl);
+                await _uploads.DeleteFileAsync(url);
                 throw;
             }
-            if (previous != null)
-                await _uploads.DeleteFileAsync(previous);
+            await DeleteImageAsync(previous);
             return Map(page);
         }
+
+        private Task DeleteImageAsync(string? url) =>
+            url == null || _uploads == null ? Task.CompletedTask : _uploads.DeleteFileAsync(url);
+
+        private async Task<WishPage> FindMyPageAsync(Guid organizerId) =>
+            await _context.WishPages.FirstOrDefaultAsync(p => p.OrganizerId == organizerId)
+                ?? throw new KeyNotFoundException("Lien de vœux introuvable.");
 
         public Task<bool> MarkReadAsync(Guid id, Guid organizerId) =>
             UpdateWishAsync(id, organizerId, w => w.IsRead = true);
@@ -258,7 +296,8 @@ namespace backend_EventMoment.Services
             if (page == null)
                 return null;
             var count = await _context.Wishes.IgnoreQueryFilters().CountAsync(w => w.OrganizerId == page.OrganizerId);
-            return new PublicWishPageDto(page.Slug, page.DisplayName, page.Theme, count, page.IsBusiness, page.LogoUrl, page.Color);
+            return new PublicWishPageDto(page.Slug, page.DisplayName, page.Theme, count, page.IsBusiness, page.LogoUrl, page.Color,
+                page.Greeting, page.Greeting == null ? null : page.GreetingPhotoUrl);
         }
 
         // null : lien introuvable ou fermé.
@@ -417,6 +456,6 @@ namespace backend_EventMoment.Services
 
         private static WishPageDto Map(WishPage page) =>
             new(page.Slug, page.DisplayName, page.IsOpen, page.Theme, page.EmailAlerts, page.SuspendedAt != null,
-                page.IsBusiness, page.LogoUrl, page.Color);
+                page.IsBusiness, page.LogoUrl, page.Color, page.Greeting, page.GreetingPhotoUrl);
     }
 }

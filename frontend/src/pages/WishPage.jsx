@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { mediaUrl } from '../api/client'
 import { getPublicWishPage, reportWishPage, sendWish } from '../api/wishes'
@@ -26,6 +26,7 @@ export default function WishPage() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
   const [report, setReport] = useState('')
+  const field = useRef(null)
   useSeo({
     title: page ? t(page.isBusiness ? 'Envoyez vos vœux à {name}' : 'Envoie tes vœux à {name}', { name: page.displayName }) : t('Lien de vœux'),
     path: `/v/${slug}`,
@@ -98,6 +99,7 @@ export default function WishPage() {
     }
   }
 
+  const CardTitle = page.greeting ? 'h2' : 'h1'
   const createLink = (
     <Link className="lv-big" to={`/voeux?depuis=${encodeURIComponent(page.slug)}`}>
       {business ? t('👉 Créez votre propre lien de vœux') : t('👉 Crée ton propre lien de vœux')}
@@ -133,6 +135,19 @@ export default function WishPage() {
   return (
     <FestivePage theme={page.theme} midnight={midnight}>
       <CountdownChip theme={page.theme} midnight={midnight} />
+      {page.greeting && (
+        <>
+          <article className="lv-card lv-greeting">
+            {page.greetingPhotoUrl && <img src={mediaUrl(page.greetingPhotoUrl)} alt={t('Photo de {name}', { name })} />}
+            <div>
+              <h1>{noel ? t('Les vœux de Noël de {name}', { name }) : t('Les vœux de {name} pour {year}', { name, year })}</h1>
+              <p translate="no">{page.greeting}</p>
+              <span className="lv-script" translate="no">{name}</span>
+            </div>
+          </article>
+          <button type="button" className="lv-ghost" onClick={() => field.current.focus()}>{business ? t('💌 Nous répondre') : t('💌 Lui répondre')}</button>
+        </>
+      )}
       {sentCount > 0 && (
         <Link className="lv-tile" to="/mes-voeux/envoyes">
           <b className="lv-grow"><span aria-hidden="true">📬 </span>{t('Mes vœux envoyés ({n})', { n: sentCount })}</b>
@@ -145,13 +160,14 @@ export default function WishPage() {
             <div className={`lv-ava ${page.logoUrl ? 'logo' : ''}`} aria-hidden="true" translate="no">
               {page.logoUrl ? <img src={mediaUrl(page.logoUrl)} alt="" /> : initials(name)}
             </div>
-            <h1>
+            <CardTitle>
               <small translate="no">{business ? name : `@${page.slug}`}</small>
               <b>{wishInvite(page.theme, business, year)}</b>
-            </h1>
+            </CardTitle>
           </div>
           <div className="lv-body">
             <textarea
+              ref={field}
               aria-label={business ? t('Votre message') : t('Ton vœu')}
               maxLength={WISH_MAX}
               value={message}

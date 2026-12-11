@@ -182,10 +182,14 @@ export async function linkImage({ name, theme, link, business, color }) {
   return canvas
 }
 
-export async function wishImage({ wish, theme, link, business, color }) {
+// greeting : vœux du propriétaire à ses proches, au lieu d'un vœu reçu.
+export async function wishImage({ wish, theme, link, business, color, greeting }) {
   const { canvas, ctx, accent, noel } = await start(theme, color)
   text(ctx, noel ? t('Joyeux Noël') : t('Bonne année'), 380, `120px ${SCRIPT}`, '#fff')
-  text(ctx, business ? t('ON NOUS A ENVOYÉ CE VŒU') : t("ON M'A ENVOYÉ CE VŒU"), 500, `600 40px ${FONT}`, GOLD)
+  const heading = greeting
+    ? business ? t('NOS VŒUX POUR VOUS') : t('MES VŒUX POUR TOI')
+    : business ? t('ON NOUS A ENVOYÉ CE VŒU') : t("ON M'A ENVOYÉ CE VŒU")
+  text(ctx, heading, 500, `600 40px ${FONT}`, GOLD)
   // Un long vœu est écrit plus petit plutôt que coupé.
   let font, lines, step
   for (const size of [58, 50, 42]) {
@@ -215,7 +219,10 @@ export async function wishImage({ wish, theme, link, business, color }) {
   lines.forEach((line, i) => text(ctx, line, y + 115 + i * step, font, INK, W - 280))
   text(ctx, signatureLine(wish), y + height - 45, `64px ${SCRIPT}`, accent, W - 280)
   ctx.restore()
-  footer(ctx, link, business ? t('Vous aussi, envoyez-nous vos vœux') : t('Toi aussi, envoie-moi un vœu'))
+  const call = greeting
+    ? business ? t('Touchez le lien pour nous répondre') : t('Touche le lien pour me répondre')
+    : business ? t('Vous aussi, envoyez-nous vos vœux') : t('Toi aussi, envoie-moi un vœu')
+  footer(ctx, link, call)
   return canvas
 }
 

@@ -121,7 +121,13 @@ namespace backend_EventMoment.Controllers
                 (true, true) => $"Envoyez vos vœux de Noël à {page.DisplayName} 🎁",
                 (false, true) => $"Envoyez vos vœux {year} à {page.DisplayName} 🥂",
             };
-            return Html(200, RedirectPage(title, "Anonyme ou signé, en 10 secondes.",
+            var description = "Anonyme ou signé, en 10 secondes.";
+            if (page.Greeting != null)
+            {
+                title = noel ? $"{page.DisplayName} : mes vœux de Noël 🎄" : $"{page.DisplayName} : mes vœux pour {year} 🥂";
+                description = "Un message de fête à ouvrir. Réponds en 10 secondes, anonyme ou signé.";
+            }
+            return Html(200, RedirectPage(title, description,
                 url, url, $"{site}/og/{(noel ? "voeux-noel" : "voeux-nouvel-an")}.png", url, imageType: "image/png"));
         }
 

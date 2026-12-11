@@ -33,6 +33,10 @@ namespace backend_EventMoment.Dtos
 
         [RegularExpression("^#[0-9A-Fa-f]{6}$")]
         public string? Color { get; set; }
+
+        // Vide : les vœux du propriétaire et leur photo sont retirés.
+        [MaxLength(400, ErrorMessage = "Ton message doit faire au plus 400 caractères.")]
+        public string? Greeting { get; set; }
     }
 
     public class CreateWishDto
@@ -75,10 +79,10 @@ namespace backend_EventMoment.Dtos
     }
 
     public record WishPageDto(string Slug, string DisplayName, bool IsOpen, string Theme, bool EmailAlerts, bool IsSuspended,
-        bool IsBusiness, string? LogoUrl, string? Color);
+        bool IsBusiness, string? LogoUrl, string? Color, string? Greeting, string? GreetingPhotoUrl);
 
     public record PublicWishPageDto(string Slug, string DisplayName, string Theme, int WishCount,
-        bool IsBusiness, string? LogoUrl, string? Color);
+        bool IsBusiness, string? LogoUrl, string? Color, string? Greeting, string? GreetingPhotoUrl);
 
     public record WishDto(Guid Id, string? AuthorName, string Message, bool IsRead, bool IsThanked, bool IsReported, DateTimeOffset CreatedAt);
 

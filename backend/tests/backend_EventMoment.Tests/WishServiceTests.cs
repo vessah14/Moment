@@ -237,6 +237,37 @@ public class WishServiceTests
     }
 
     [Fact]
+    public async Task OwnerGreeting_IsShownToVisitors_FilteredAndRemovedWithItsPhoto()
+    {
+        var owner = SeedOrganizer();
+        var page = await CreatePage(owner);
+        Task<WishPageDto> Greet(WishService service, string? text) => service.UpdatePageAsync(new UpdateWishPageDto { Greeting = text }, owner);
+        var root = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            var storage = new LocalUploadStorage(new UploadStorageTests.FakeEnv { WebRootPath = root, ContentRootPath = root }, NullLogger<LocalUploadStorage>.Instance);
+            WishService WithUploads() => new(Context(owner), uploads: storage);
+            var photo = (await WithUploads().UpdatePhotoAsync(new FormFile(new MemoryStream([1]), 0, 1, "file", "p.jpg"), ".jpg", owner)).GreetingPhotoUrl!;
+            Assert.Null((await Service().GetPublicAsync(page.Slug))!.GreetingPhotoUrl); // pas encore de message
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => Greet(WithUploads(), "Appelez-moi au 677 12 34 56"));
+            await Greet(WithUploads(), "  Joyeux Noël à tous !  ");
+            await Service(owner).UpdatePageAsync(new UpdateWishPageDto { EmailAlerts = false }, owner); // absent : inchangé
+            var shown = (await Service().GetPublicAsync(page.Slug))!;
+            Assert.Equal(("Joyeux Noël à tous !", photo), (shown.Greeting, shown.GreetingPhotoUrl));
+
+            var cleared = await Greet(WithUploads(), "");
+            Assert.Null(cleared.Greeting);
+            Assert.Null(cleared.GreetingPhotoUrl);
+            Assert.False(System.IO.File.Exists(root + photo));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task PrintOrder_TakesOnlyTheOwnersWishes()
     {
         var owner = SeedOrganizer();

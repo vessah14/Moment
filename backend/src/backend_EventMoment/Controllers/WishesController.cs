@@ -13,7 +13,7 @@ namespace backend_EventMoment.Controllers
     [Authorize]
     public class WishesController : ControllerBase
     {
-        private const long MaxLogoSizeBytes = 2 * 1024 * 1024;
+        private const long MaxImageSizeBytes = 5 * 1024 * 1024;
 
         private readonly WishService _service;
         private readonly IConfiguration _config;
@@ -91,21 +91,39 @@ namespace backend_EventMoment.Controllers
         }
 
         [HttpPost("page/logo")]
-        [RequestSizeLimit(MaxLogoSizeBytes + 64 * 1024)]
+        [RequestSizeLimit(MaxImageSizeBytes + 64 * 1024)]
         [EnableRateLimiting("public-write")]
-        public async Task<IActionResult> UpdateLogo(IFormFile file)
+        public Task<IActionResult> UpdateLogo(IFormFile file) =>
+            OnImage(file, ImageOptimizer.MaxSide(UploadFolder.Avatars), _service.UpdateLogoAsync);
+
+        // Photo des vœux du propriétaire.
+        [HttpPost("page/photo")]
+        [RequestSizeLimit(MaxImageSizeBytes + 64 * 1024)]
+        [EnableRateLimiting("public-write")]
+        public Task<IActionResult> UpdatePhoto(IFormFile file) =>
+            OnImage(file, ImageOptimizer.MaxSide(UploadFolder.Blocks), _service.UpdatePhotoAsync);
+
+        [HttpDelete("page/photo")]
+        public async Task<IActionResult> DeletePhoto()
         {
             if (!TryGetOrganizerId(out var organizerId))
                 return Unauthorized();
-            if (file.Length > MaxLogoSizeBytes)
-                return BadRequest(new { error = "Le logo ne peut pas dépasser 2 Mo." });
+            return Ok(await _service.DeletePhotoAsync(organizerId));
+        }
+
+        private async Task<IActionResult> OnImage(IFormFile file, int maxSide, Func<IFormFile, string, Guid, Task<WishPageDto>> save)
+        {
+            if (!TryGetOrganizerId(out var organizerId))
+                return Unauthorized();
+            if (file.Length > MaxImageSizeBytes)
+                return BadRequest(new { error = "L'image ne peut pas dépasser 5 Mo." });
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
             if (extension is not (".jpg" or ".jpeg" or ".png" or ".webp"))
                 return BadRequest(new { error = "Format non supporté (JPG, PNG, WebP uniquement)." });
             if (!await ImageFileValidator.HasValidSignatureAsync(file, extension))
                 return BadRequest(new { error = "Le contenu du fichier ne correspond pas à une image valide." });
-            (file, extension) = await ImageOptimizer.PrepareAsync(file, extension, ImageOptimizer.MaxSide(UploadFolder.Avatars));
-            return Ok(await _service.UpdateLogoAsync(file, extension, organizerId));
+            (file, extension) = await ImageOptimizer.PrepareAsync(file, extension, maxSide);
+            return Ok(await save(file, extension, organizerId));
         }
 
         [HttpDelete("{id:guid}")]
