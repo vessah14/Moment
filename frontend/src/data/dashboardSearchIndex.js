@@ -8,7 +8,7 @@ const PAGES = [
   { label: 'Check-in', to: '/dashboard/checkin' },
   { label: 'Galerie', to: '/dashboard/galerie' },
   { label: "Livre d'or", to: '/dashboard/livre-dor' },
-  { label: 'Mes vœux', to: '/dashboard/voeux' },
+  { label: 'Mes vœux', to: '/mes-voeux' },
   { label: 'Programme', to: '/dashboard/programme' },
   { label: 'Plan de table', to: '/dashboard/plan-de-table' },
   { label: 'Liste de cadeaux', to: '/dashboard/liste-mariage' },

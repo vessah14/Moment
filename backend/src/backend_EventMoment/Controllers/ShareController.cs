@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using backend_EventMoment.Interfaces;
+using backend_EventMoment.Models;
 using backend_EventMoment.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -99,18 +100,29 @@ namespace backend_EventMoment.Controllers
             return Html(200, RedirectPage(title, description, eventUrl, shareUrl, image, eventUrl, imageType: cover == null ? "image/png" : "image/jpeg"));
         }
 
-        // Même principe pour un lien de vœux (/voeux/{slug}) : « Envoie tes vœux à Grace ».
+        // Même principe pour un lien de vœux (/v/{pseudo}) ; /voeux/{slug} est l'ancienne adresse.
+        [HttpGet("share/v/{slug}")]
         [HttpGet("share/voeux/{slug}")]
         public async Task<IActionResult> Wishes(string slug, [FromServices] WishService wishes)
         {
             var site = (_config["Frontend:BaseUrl"] ?? "http://localhost:5173").TrimEnd('/');
-            var page = IsValidSlug(slug) ? await wishes.GetPublicAsync(slug) : null;
+            var page = await wishes.GetPublicAsync(slug);
             if (page == null)
                 return Html(404, RedirectPage("Lien de vœux introuvable · TBF Moment", "Ce lien de vœux n'existe pas ou n'est plus ouvert.", site + "/", null, null, site + "/"));
 
-            var url = $"{site}/voeux/{slug}";
-            return Html(200, RedirectPage($"Envoie tes vœux à {page.DisplayName}", "Écris-lui un petit mot, signé ou anonyme. Sans compte.",
-                url, url, $"{site}/og-image.png", url, imageType: "image/png"));
+            var url = $"{site}/v/{page.Slug}";
+            var noel = page.Theme == WishTheme.Noel;
+            var now = DateTime.UtcNow;
+            var year = now.Month == 1 ? now.Year : now.Year + 1;
+            var title = (noel, page.IsBusiness) switch
+            {
+                (true, false) => $"Envoie un vœu de Noël à {page.DisplayName} 🎁",
+                (false, false) => $"Envoie tes vœux {year} à {page.DisplayName} 🥂",
+                (true, true) => $"Envoyez vos vœux de Noël à {page.DisplayName} 🎁",
+                (false, true) => $"Envoyez vos vœux {year} à {page.DisplayName} 🥂",
+            };
+            return Html(200, RedirectPage(title, "Anonyme ou signé, en 10 secondes.",
+                url, url, $"{site}/og/{(noel ? "voeux-noel" : "voeux-nouvel-an")}.png", url, imageType: "image/png"));
         }
 
         // Couverture allégée (1200 × 630, JPEG) servie aux robots d'aperçu à la place de la

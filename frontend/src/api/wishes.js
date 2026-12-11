@@ -1,25 +1,29 @@
+import { deviceId, logoFile } from '../utils/wishes'
 import { apiFetch } from './client'
 
-export function getMyWishes() {
-  return apiFetch('/wishes')
-}
+const post = (path, body) => apiFetch(`/wishes${path}`, { method: 'POST', body })
+const publicPost = (path, body, headers) => apiFetch(`/public/wishes/${path}`, { method: 'POST', body, headers, auth: false })
 
-export function createWishPage(displayName) {
-  return apiFetch('/wishes/page', { method: 'POST', body: { displayName } })
+// Propriétaire du lien (connecté).
+export const getMyWishes = () => apiFetch('/wishes')
+export const createWishPage = (dto) => post('/page', dto)
+export const updateWishPage = (patch) => apiFetch('/wishes/page', { method: 'PUT', body: patch })
+export const uploadWishLogo = (dataUrl) => {
+  const body = new FormData()
+  body.append('file', logoFile(dataUrl))
+  return post('/page/logo', body)
 }
+export const deleteWish = (id) => apiFetch(`/wishes/${id}`, { method: 'DELETE' })
+export const markWishRead = (id) => post(`/${id}/read`)
+export const thankWish = (id) => post(`/${id}/thank`)
+export const blockWishAuthor = (id) => post(`/${id}/block`)
+export const reportWish = (id) => post(`/${id}/report`)
+export const orderWishPrint = (dto) => post('/orders', dto)
 
-export function setWishPageOpen(isOpen) {
-  return apiFetch('/wishes/page', { method: 'PUT', body: { isOpen } })
-}
-
-export function deleteWish(id) {
-  return apiFetch(`/wishes/${id}`, { method: 'DELETE' })
-}
-
-export function getPublicWishPage(slug) {
-  return apiFetch(`/public/wishes/${encodeURIComponent(slug)}`, { auth: false })
-}
-
-export function sendWish(slug, dto) {
-  return apiFetch(`/public/wishes/${encodeURIComponent(slug)}`, { method: 'POST', body: dto, auth: false })
-}
+// Visiteurs, sans compte.
+export const checkWishSlug = (slug) => apiFetch(`/public/wishes/available/${encodeURIComponent(slug)}`, { auth: false })
+export const getPublicWishPage = (slug) => apiFetch(`/public/wishes/${encodeURIComponent(slug)}`, { auth: false })
+export const sendWish = (slug, dto) => publicPost(encodeURIComponent(slug), dto, { 'X-Device-Id': deviceId() })
+export const reportWishPage = (slug) => publicPost(`${encodeURIComponent(slug)}/report`)
+export const getWishStatuses = (tokens) => publicPost('status', { tokens })
+export const stopWishAlerts = (token) => publicPost('unsubscribe', { token })

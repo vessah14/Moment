@@ -98,14 +98,7 @@ int Limit(string name, int fallback) => builder.Configuration.GetValue($"RateLim
 // dernier proxy a une IP interne qui change : Proxy:ClientIpHeader (ex. CF-Connecting-IP)
 // désigne l'en-tête posé par le proxy de bord. À ne régler que si l'API n'est joignable
 // qu'à travers ce proxy, sinon un client pourrait choisir son adresse.
-var clientIpHeader = builder.Configuration["Proxy:ClientIpHeader"];
-string ClientIp(HttpContext context)
-{
-    if (!string.IsNullOrWhiteSpace(clientIpHeader)
-        && System.Net.IPAddress.TryParse(context.Request.Headers[clientIpHeader].ToString().Trim(), out var fromHeader))
-        return fromHeader.ToString();
-    return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-}
+string ClientIp(HttpContext context) => ClientAddress.Get(context, builder.Configuration);
 
 builder.Services.AddRateLimiter(options =>
 {
@@ -273,6 +266,7 @@ builder.Services.AddScoped<IEventBlockService, EventBlockService>();
 builder.Services.AddScoped<IEventStatsService, EventStatsService>();
 builder.Services.AddScoped<IGuestBookService, GuestBookService>();
 builder.Services.AddScoped<WishService>();
+builder.Services.AddHostedService<WishAlertDispatcher>();
 builder.Services.AddScoped<ISeatingService, SeatingService>();
 builder.Services.AddScoped<IGiftRegistryService, GiftRegistryService>();
 builder.Services.AddScoped<ITicketingService, TicketingService>();
@@ -428,6 +422,7 @@ app.UseExceptionHandler(errorApp =>
         {
             KeyNotFoundException => (StatusCodes.Status404NotFound, exception.Message),
             IdempotencyConflictException => (StatusCodes.Status409Conflict, exception.Message),
+            TooManyWishesException => (StatusCodes.Status429TooManyRequests, exception.Message),
             // Prestataire de paiement indisponible ou mal configuré : détail dans les journaux.
             PaymentProviderException => (StatusCodes.Status503ServiceUnavailable,
                 "Le paiement en ligne est momentanément indisponible. Réessayez dans quelques minutes ou contactez-nous."),
@@ -519,6 +514,7 @@ app.Use(async (context, next) =>
         {
             DbUpdateException => (StatusCodes.Status409Conflict, "Conflit de données"),
             IdempotencyConflictException => (StatusCodes.Status409Conflict, "Conflit de données"),
+            TooManyWishesException => (StatusCodes.Status429TooManyRequests, "Trop de vœux"),
             PaymentProviderException => (StatusCodes.Status503ServiceUnavailable, "Paiement indisponible"),
             KeyNotFoundException => (StatusCodes.Status404NotFound, "Ressource introuvable"),
             InvalidOperationException => (StatusCodes.Status400BadRequest, "Requête invalide"),

@@ -14,6 +14,7 @@ import { buildSeoTags, serializeJsonLd } from "./src/utils/seoTags.js";
 const DISALLOWED = [
   "/dashboard",
   "/builder/",
+  "/mes-voeux",
   "/invitation/",
   "/cadeaux/",
   "/connexion",

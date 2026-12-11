@@ -54,7 +54,7 @@ export default function WishesPill() {
         <p className="text-sm leading-relaxed text-muted">
           {t("Crée ton lien et mets-le en statut WhatsApp. Tes proches t'écrivent, signés ou anonymes, sans compte.")}
         </p>
-        <Button as={Link} to="/dashboard/voeux" className="mt-5 w-full">
+        <Button as={Link} to="/voeux" className="mt-5 w-full">
           {t('Créer mon lien de vœux')}
         </Button>
         <p className="mt-3 text-center text-xs text-faint">{t('100 % gratuit. Un compte te suffit pour lire tes vœux.')}</p>

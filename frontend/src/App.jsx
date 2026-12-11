@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { clearPrefetchedPublicSite, prefetchPublicSite } from './api/publicEvents'
 import CookieConsent from './components/layout/CookieConsent'
 import Footer from './components/layout/Footer'
@@ -58,8 +58,16 @@ const Support = lazy(() => import('./pages/Support'))
 const Templates = lazy(() => import('./pages/Templates'))
 const TemplateDemo = lazy(() => import('./pages/TemplateDemo'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
-const Wishes = lazy(() => import('./pages/dashboard/Wishes'))
+const MyWishes = lazy(() => import('./pages/MyWishes'))
+const SentWishes = lazy(() => import('./pages/SentWishes'))
+const WishAlertsOff = lazy(() => import('./pages/WishAlertsOff'))
+const WishLinkCreate = lazy(() => import('./pages/WishLinkCreate'))
 const WishPage = lazy(() => import('./pages/WishPage'))
+
+// Premiers liens de vœux partagés (/voeux/{slug}) : même page à sa nouvelle adresse.
+function OldWishLink () {
+  return <Navigate to={`/v/${encodeURIComponent(useParams().slug)}`} replace />
+}
 
 function SiteLayout ({ children }) {
   return (
@@ -145,7 +153,19 @@ function App () {
           />
           <Route path='/invitation/:code' element={<GuestInvitation />} />
           <Route path='/cadeaux/:code' element={<GiftRegistryPublic />} />
-          <Route path='/voeux/:slug' element={<WishPage />} />
+          <Route path='/voeux' element={<WishLinkCreate />} />
+          <Route path='/voeux/:slug' element={<OldWishLink />} />
+          <Route path='/v/:slug' element={<WishPage />} />
+          <Route path='/mes-voeux/envoyes' element={<SentWishes />} />
+          <Route path='/mes-voeux/alertes' element={<WishAlertsOff />} />
+          <Route
+            path='/mes-voeux'
+            element={
+              <RequireAuth>
+                <MyWishes />
+              </RequireAuth>
+            }
+          />
           <Route path='/e/:slug/inscription' element={<><MiniSite /><PublicGuestRegistration /></>} />
           <Route path='/e/:slug' element={<MiniSite />} />
           <Route path='/e/:slug/mur' element={<EventWall />} />
@@ -247,14 +267,7 @@ function App () {
               </RequireAuth>
             }
           />
-          <Route
-            path='/dashboard/voeux'
-            element={
-              <RequireAuth>
-                <Wishes />
-              </RequireAuth>
-            }
-          />
+          <Route path='/dashboard/voeux' element={<Navigate to='/mes-voeux' replace />} />
           <Route
             path='/dashboard/statistiques'
             element={

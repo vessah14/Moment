@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using backend_EventMoment.Dtos;
 using backend_EventMoment.Services;
@@ -12,11 +13,15 @@ namespace backend_EventMoment.Controllers
     [Authorize]
     public class WishesController : ControllerBase
     {
-        private readonly WishService _service;
+        private const long MaxLogoSizeBytes = 2 * 1024 * 1024;
 
-        public WishesController(WishService service)
+        private readonly WishService _service;
+        private readonly IConfiguration _config;
+
+        public WishesController(WishService service, IConfiguration config)
         {
             _service = service;
+            _config = config;
         }
 
         [HttpGet("~/api/public/wishes/{slug}")]
@@ -31,10 +36,35 @@ namespace backend_EventMoment.Controllers
         [HttpPost("~/api/public/wishes/{slug}")]
         [AllowAnonymous]
         [EnableRateLimiting("public-write")]
-        public async Task<IActionResult> CreatePublic(string slug, [FromBody] CreateWishDto dto)
+        public async Task<IActionResult> CreatePublic(string slug, [FromBody] CreateWishDto dto,
+            [FromHeader(Name = "X-Device-Id"), MaxLength(64)] string? device)
         {
-            return await _service.CreatePublicAsync(slug, dto) ? Accepted() : NotFound();
+            var sent = await _service.CreatePublicAsync(slug, dto, device, ClientAddress.Get(HttpContext, _config));
+            return sent == null ? NotFound() : Accepted(sent);
         }
+
+        [HttpGet("~/api/public/wishes/available/{slug}")]
+        [AllowAnonymous]
+        [EnableRateLimiting("public-read")]
+        public async Task<IActionResult> CheckSlug(string slug) => Ok(await _service.CheckSlugAsync(slug));
+
+        // « Mes vœux envoyés » : jetons gardés sur le téléphone de l'expéditeur.
+        [HttpPost("~/api/public/wishes/status")]
+        [AllowAnonymous]
+        [EnableRateLimiting("public-read")]
+        public async Task<IActionResult> GetStatuses([FromBody] WishStatusQueryDto dto) => Ok(await _service.GetStatusesAsync(dto.Tokens));
+
+        [HttpPost("~/api/public/wishes/unsubscribe")]
+        [AllowAnonymous]
+        [EnableRateLimiting("public-write")]
+        public async Task<IActionResult> Unsubscribe([FromBody] WishTokenDto dto) =>
+            await _service.UnsubscribeAsync(dto.Token) ? NoContent() : NotFound();
+
+        [HttpPost("~/api/public/wishes/{slug}/report")]
+        [AllowAnonymous]
+        [EnableRateLimiting("public-report")]
+        public async Task<IActionResult> ReportPage(string slug) =>
+            await _service.ReportPageAsync(slug, ClientAddress.Get(HttpContext, _config)) ? NoContent() : NotFound();
 
         [HttpGet]
         public async Task<IActionResult> GetMine()
@@ -57,15 +87,55 @@ namespace backend_EventMoment.Controllers
         {
             if (!TryGetOrganizerId(out var organizerId))
                 return Unauthorized();
-            return Ok(await _service.SetOpenAsync(dto.IsOpen!.Value, organizerId));
+            return Ok(await _service.UpdatePageAsync(dto, organizerId));
         }
 
-        [HttpDelete("{id:guid}")]
-        public async Task<IActionResult> Delete(Guid id)
+        [HttpPost("page/logo")]
+        [RequestSizeLimit(MaxLogoSizeBytes + 64 * 1024)]
+        [EnableRateLimiting("public-write")]
+        public async Task<IActionResult> UpdateLogo(IFormFile file)
         {
             if (!TryGetOrganizerId(out var organizerId))
                 return Unauthorized();
-            return await _service.DeleteAsync(id, organizerId) ? NoContent() : NotFound();
+            if (file.Length > MaxLogoSizeBytes)
+                return BadRequest(new { error = "Le logo ne peut pas dépasser 2 Mo." });
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (extension is not (".jpg" or ".jpeg" or ".png" or ".webp"))
+                return BadRequest(new { error = "Format non supporté (JPG, PNG, WebP uniquement)." });
+            if (!await ImageFileValidator.HasValidSignatureAsync(file, extension))
+                return BadRequest(new { error = "Le contenu du fichier ne correspond pas à une image valide." });
+            (file, extension) = await ImageOptimizer.PrepareAsync(file, extension, ImageOptimizer.MaxSide(UploadFolder.Avatars));
+            return Ok(await _service.UpdateLogoAsync(file, extension, organizerId));
+        }
+
+        [HttpDelete("{id:guid}")]
+        public Task<IActionResult> Delete(Guid id) => OnWish(id, _service.DeleteAsync);
+
+        [HttpPost("{id:guid}/read")]
+        public Task<IActionResult> MarkRead(Guid id) => OnWish(id, _service.MarkReadAsync);
+
+        [HttpPost("{id:guid}/thank")]
+        public Task<IActionResult> Thank(Guid id) => OnWish(id, _service.ThankAsync);
+
+        [HttpPost("{id:guid}/block")]
+        public Task<IActionResult> Block(Guid id) => OnWish(id, _service.BlockAsync);
+
+        [HttpPost("{id:guid}/report")]
+        public Task<IActionResult> Report(Guid id) => OnWish(id, _service.ReportWishAsync);
+
+        [HttpPost("orders")]
+        public async Task<IActionResult> OrderPrint([FromBody] CreateWishPrintOrderDto dto)
+        {
+            if (!TryGetOrganizerId(out var organizerId))
+                return Unauthorized();
+            return Ok(await _service.OrderPrintAsync(dto, organizerId));
+        }
+
+        private async Task<IActionResult> OnWish(Guid id, Func<Guid, Guid, Task<bool>> action)
+        {
+            if (!TryGetOrganizerId(out var organizerId))
+                return Unauthorized();
+            return await action(id, organizerId) ? NoContent() : NotFound();
         }
 
         private bool TryGetOrganizerId(out Guid organizerId)

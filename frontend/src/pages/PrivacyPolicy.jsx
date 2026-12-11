@@ -64,6 +64,11 @@ export default function PrivacyPolicy () {
           cadeaux et entrées enregistrées le jour J.
         </li>
         <li>
+          <strong>Liens de vœux</strong> : texte du vœu, prénom s’il est signé, et une empreinte
+          illisible de l’appareil et de l’adresse IP, effacée après 90 jours (gardée seulement pour un
+          expéditeur bloqué). Le destinataire d’un vœu anonyme ne voit jamais qui l’a écrit.
+        </li>
+        <li>
           <strong>Tous</strong> : adresse IP, type d’appareil et journaux techniques, pour la
           sécurité (limitation des tentatives de connexion, lutte contre les abus) et la correction
           des pannes.

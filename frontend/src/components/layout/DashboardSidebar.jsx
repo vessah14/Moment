@@ -73,7 +73,7 @@ const NAV_SECTIONS = [
   {
     title: 'Compte',
     items: [
-      { label: 'Mes vœux', to: '/dashboard/voeux', icon: PartyPopper },
+      { label: 'Mes vœux', to: '/mes-voeux', icon: PartyPopper },
       { label: 'Mon avis', to: '/dashboard/avis', icon: Star },
       { label: 'Notifications', to: '/dashboard/notifications', icon: Bell, badgeKey: 'notifications' },
       { label: 'Paramètres', to: '/dashboard/parametres', icon: Settings },

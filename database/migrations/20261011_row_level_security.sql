@@ -60,7 +60,7 @@ DECLARE
     organizer_tables text[] := ARRAY[
         'events', 'external_logins', 'organizer_email_verifications', 'organizer_notification_settings',
         'organizer_subscriptions', 'plan_upgrade_requests', 'platform_reviews', 'notchpay_payments',
-        'wish_pages', 'wishes'];
+        'wish_pages', 'wishes', 'wish_blocks', 'wish_print_orders'];
     -- Tables rattachées à un événement.
     event_tables text[] := ARRAY[
         'conference_sessions', 'event_blocks', 'event_locations', 'event_reminders', 'event_stats_daily',
@@ -77,8 +77,8 @@ BEGIN
 
     all_tables := organizer_tables || event_tables || shared_tables
         || ARRAY['organizers', 'event_moderations', 'admin_accounts']
-        -- Double authentification admin : accès global uniquement (si la table existe).
-        || ARRAY(SELECT x FROM unnest(ARRAY['admin_mfa']) x WHERE to_regclass('public.' || x) IS NOT NULL);
+        -- Double authentification admin, signalements de liens de vœux : accès global uniquement (si la table existe).
+        || ARRAY(SELECT x FROM unnest(ARRAY['admin_mfa', 'wish_page_reports']) x WHERE to_regclass('public.' || x) IS NOT NULL);
 
     FOREACH t IN ARRAY all_tables LOOP
         IF NOT pg_temp.can_alter(t) THEN
