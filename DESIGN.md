@@ -153,7 +153,7 @@ A night palette lit by electric purple and a sunset gradient, with champagne gol
 - **Deep Indigo** (`deep-indigo`): the darker partner of Electric Purple. Active sidebar item, solid buttons, the start of purple gradients (indigo → purple on selected date pills).
 
 ### Secondary
-- **Sunset Orange** (`sunset-orange`) and **Party Pink** (`party-pink`): always used together as the 92° gradient (`.bg-brand-gradient`, `.text-brand-gradient`). The primary call to action, highlighted words in marketing headlines, the "recommended" plan ribbon.
+- **Sunset Orange** (`sunset-orange`) and **Party Pink** (`party-pink`): always used together as the 92° gradient (`.bg-brand-gradient`, `.text-brand-gradient`). The primary call to action, highlighted words in marketing headlines, the "recommended" plan ribbon. Under white text the gradient uses its darker pair `--color-cta-from` (`#cc4a0a`) and `--color-cta-to` (`#c92a96`), so labels keep 4.5:1.
 - **Festive Magenta** (`festive-magenta`): an official brand accent for decorative touches; rarely used in the UI.
 
 ### Tertiary

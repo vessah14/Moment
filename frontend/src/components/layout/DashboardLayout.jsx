@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import BrandLogo from '../ui/BrandLogo'
 import DashboardSidebar from './DashboardSidebar'
 import EmailVerificationBanner from './EmailVerificationBanner'
+import DashboardTabBar from './DashboardTabBar'
 import DashboardTopbar from './DashboardTopbar'
 import { markFirstEventPrompted } from '../../utils/firstEvent'
 import { useSeo } from '../../utils/seo'
@@ -16,7 +17,7 @@ export default function DashboardLayout({ children, focus = false }) {
 
   if (focus) {
     return (
-      <div className="min-h-svh">
+      <div className="touch-ui min-h-svh">
         <header className="flex items-center justify-between gap-4 border-b border-border-soft/60 px-4 py-3 sm:px-8">
           <Link to="/" title="Retour à l'accueil">
             <BrandLogo className="h-8 w-auto" />
@@ -35,16 +36,17 @@ export default function DashboardLayout({ children, focus = false }) {
 
   return (
     <DashboardNotificationsProvider>
-      <div className="flex">
+      <div className="touch-ui flex">
         <DashboardSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="min-h-svh min-w-0 flex-1">
-          <DashboardTopbar onMenuClick={() => setSidebarOpen(true)} />
-          {/* Bas de page dégagé : le bouton « Remonter » ne couvre pas la dernière ligne. */}
-          <div className="px-4 pt-6 pb-20 sm:px-8 sm:pt-8">
+          <DashboardTopbar />
+          {/* Bas de page dégagé : le bouton « Remonter » et la barre d'onglets ne couvrent pas la dernière ligne. */}
+          <div className="px-4 pt-6 pb-36 lg:pb-20 sm:px-8 sm:pt-8">
             <EmailVerificationBanner />
             {children}
           </div>
         </div>
+        <DashboardTabBar menuOpen={sidebarOpen} onMenuClick={() => setSidebarOpen(true)} />
       </div>
     </DashboardNotificationsProvider>
   )

@@ -54,7 +54,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={toast}>
       {children}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-6 z-100 flex flex-col items-center gap-2 px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(1.5rem+var(--site-bottom-bar,0px))] z-100 flex flex-col items-center gap-2 px-4"
         role="status"
         aria-live="polite"
       >

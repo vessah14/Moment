@@ -1,5 +1,6 @@
-import { Bell, LogOut, Menu, Plus, Settings } from 'lucide-react'
+import { Bell, LogOut, Plus, Search, Settings } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../../api/auth'
 import { CURRENT_USER_UPDATED_EVENT, getCurrentUser, mediaUrl } from '../../api/client'
@@ -25,12 +26,14 @@ function initials(fullName) {
     .toUpperCase()
 }
 
-export default function DashboardTopbar({ onMenuClick }) {
+export default function DashboardTopbar() {
   const navigate = useNavigate()
   const toast = useToast()
   const { items: notifications, unreadCount, error: notificationError, markRead } = useDashboardNotifications()
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchRef = useRef(null)
   const [searchData, setSearchData] = useState({ events: [], guests: [] })
   const [user, setUser] = useState(getCurrentUser)
 
@@ -53,6 +56,12 @@ export default function DashboardTopbar({ onMenuClick }) {
       })
   }
 
+  // Téléphone : flushSync garde le focus dans le geste, sinon iOS n'ouvre pas le clavier.
+  const toggleSearch = () => {
+    flushSync(() => setSearchOpen((v) => !v))
+    if (!searchOpen) searchRef.current?.querySelector('input')?.focus()
+  }
+
   const handleLogout = () => {
     logout()
     setProfileOpen(false)
@@ -73,16 +82,20 @@ export default function DashboardTopbar({ onMenuClick }) {
     <div className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border-soft/60 px-3 py-3 sm:flex-nowrap sm:gap-4 sm:px-8 sm:py-5">
       <button
         type="button"
-        onClick={onMenuClick}
-        aria-label="Ouvrir le menu du tableau de bord"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink lg:hidden"
+        onClick={toggleSearch}
+        aria-label="Rechercher"
+        aria-expanded={searchOpen}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink sm:hidden"
       >
-        <Menu className="h-5 w-5" />
+        <Search className="h-5 w-5" />
       </button>
 
-      <div className="order-last w-full sm:order-none sm:min-w-0 sm:flex-1">
+      <div
+        ref={searchRef}
+        className={`${searchOpen ? '' : 'hidden'} order-last w-full sm:order-none sm:block sm:min-w-0 sm:flex-1`}
+      >
         <GlobalSearch
-          placeholder="Rechercher un événement, un invité..."
+          placeholder="Rechercher"
           buildIndex={() => buildDashboardSearchIndex(searchData.events, searchData.guests)}
           onActivate={loadSearchData}
         />
@@ -92,17 +105,17 @@ export default function DashboardTopbar({ onMenuClick }) {
         <LanguageSwitcher className="shrink-0" />
         <ThemeToggle className="hidden md:inline-flex" showLabels={false} />
 
-        <div className="relative">
+        <div className="relative" onKeyDown={(e) => e.key === 'Escape' && setNotifOpen(false)}>
           <button
             type="button"
             onClick={() => setNotifOpen((v) => !v)}
             aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} non lues` : 'Notifications'}
             aria-expanded={notifOpen}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center text-muted hover:text-ink"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center text-muted hover:text-ink"
           >
             <Bell className="h-5 w-5" />
             {unreadCount > 0 && (
-              <span className="absolute -top-2 -right-2 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-bold leading-4 text-white">
+              <span className="absolute top-0 right-0 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-bold leading-4 text-white">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
@@ -116,10 +129,10 @@ export default function DashboardTopbar({ onMenuClick }) {
                 onClick={() => setNotifOpen(false)}
                 className="fixed inset-0 z-40 cursor-default"
               />
-              <div className="absolute top-full right-0 z-50 mt-3 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border-soft bg-panel p-3 shadow-xl">
+              <div className="pop-in absolute top-full right-0 origin-top-right z-50 mt-3 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border-soft bg-panel p-3 shadow-xl">
                 <div className="flex items-center justify-between px-2 pb-2">
                   <p className="text-xs font-semibold tracking-wider text-faint uppercase">Notifications</p>
-                  {unreadCount > 0 && <span className="text-[11px] text-brand-purple">{unreadCount} non lue(s)</span>}
+                  {unreadCount > 0 && <span className="text-[11px] text-brand-purple">{unreadCount} {unreadCount > 1 ? 'non lues' : 'non lue'}</span>}
                 </div>
                 {notificationError && (
                   <p className="px-2 py-2 text-xs text-danger">{notificationError}</p>
@@ -158,21 +171,21 @@ export default function DashboardTopbar({ onMenuClick }) {
         <Button
           as={Link}
           to="/dashboard/evenements/nouveau"
-          variant="gradient"
-          className="h-10 w-10 shrink-0 px-0 py-0 sm:h-auto sm:w-auto sm:px-6 sm:py-3 sm:text-sm"
+          variant="outline"
+          className="h-11 w-11 shrink-0 px-0 py-0 sm:h-auto sm:w-auto sm:px-6 sm:py-3 sm:text-sm"
           title="Créer un événement"
         >
           <Plus className="h-4 w-4 sm:hidden" aria-hidden="true" />
           <span className="sr-only sm:not-sr-only">Nouvel événement</span>
         </Button>
 
-        <div className="relative">
+        <div className="relative" onKeyDown={(e) => e.key === 'Escape' && setProfileOpen(false)}>
           <button
             type="button"
             onClick={() => setProfileOpen((v) => !v)}
             aria-label={`Menu du compte${user?.fullName ? ` de ${user.fullName}` : ''}`}
             aria-expanded={profileOpen}
-            className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-purple/20 text-sm font-semibold text-brand-purple"
+            className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-purple/20 text-sm font-semibold text-brand-purple"
           >
               <PhotoOr src={mediaUrl(user?.photoUrl)}>{initials(user?.fullName)}</PhotoOr>
           </button>
@@ -185,7 +198,7 @@ export default function DashboardTopbar({ onMenuClick }) {
                 onClick={() => setProfileOpen(false)}
                 className="fixed inset-0 z-40 cursor-default"
               />
-              <div className="absolute top-full right-0 z-50 mt-3 w-56 rounded-xl border border-border-soft bg-panel p-1.5 shadow-xl">
+              <div className="pop-in absolute top-full right-0 origin-top-right z-50 mt-3 w-56 rounded-xl border border-border-soft bg-panel p-1.5 shadow-xl">
                 <div className="px-3 py-2">
                   <p className="truncate text-sm font-medium text-ink">
                     {user?.fullName ?? 'Utilisateur'}

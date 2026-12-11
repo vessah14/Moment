@@ -415,9 +415,10 @@ namespace backend_EventMoment.Services
             _context.Wishes.FirstOrDefaultAsync(w => w.Id == id && w.OrganizerId == organizerId);
 
         // Requête anonyme : filtres organisateur ignorés ; lien ouvert et compte actif seulement.
+        // Les claviers de téléphone mettent une majuscule à l'adresse tapée à la main.
         private Task<WishPage?> FindOpenPageAsync(string slug) =>
             _context.WishPages.IgnoreQueryFilters().AsNoTracking()
-                .FirstOrDefaultAsync(p => p.Slug == slug && p.IsOpen && p.SuspendedAt == null
+                .FirstOrDefaultAsync(p => p.Slug == slug.ToLowerInvariant() && p.IsOpen && p.SuspendedAt == null
                     && _context.Organizers.Any(o => o.Id == p.OrganizerId && o.IsActive));
 
         // Empreinte salée par la clé du serveur : ni l'IP ni l'appareil ne se retrouvent depuis la base.

@@ -53,7 +53,7 @@ const COMPARISON_SECTIONS = [
     rows: [
       { name: t("Page d’événement et réponses (RSVP)"), values: [true, true, true, true, true] },
       { name: t("Aperçu soigné dans WhatsApp"), values: [true, true, true, true, true] },
-      { name: t("Modèles premium (27 et plus)"), values: ['—', true, true, true, true] },
+      { name: t("Modèles premium"), values: ['—', true, true, true, true] },
       { name: t("Ouvertures animées, musique et particules"), values: [t("Ouverture simple"), true, true, true, true] },
     ],
   },
@@ -133,7 +133,7 @@ export default function Pricing() {
     <div className="flex min-h-svh flex-col">
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12">
+      <main className="touch-ui mx-auto w-full max-w-7xl flex-1 px-6 py-12">
         <header className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold tracking-[0.2em] text-brand-purple uppercase">
             {t("Tarifs")}

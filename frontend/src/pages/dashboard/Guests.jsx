@@ -1,4 +1,4 @@
-import { Eye, Link2, Mail, MessageCircle, Pencil, Plus, Printer, Search, Send, Share2, Trash2, Upload, Users } from 'lucide-react'
+import { Ellipsis, Eye, Link2, Mail, MessageCircle, Pencil, Plus, Printer, Search, Send, Share2, Trash2, Upload, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { pickCurrentEvent, useCurrentEventId } from '../../utils/currentEvent'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -58,6 +58,7 @@ export default function Guests() {
   const [editingGuest, setEditingGuest] = useState(null)
   const [deletingGuest, setDeletingGuest] = useState(null)
   const [deleteBusy, setDeleteBusy] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const [printOpen, setPrintOpen] = useState(false)
   const contactsAvailable =
     typeof navigator !== 'undefined' &&
@@ -503,6 +504,8 @@ export default function Guests() {
           </div>
         </div>
         <div className="flex w-full max-w-full flex-wrap gap-3 xl:w-auto xl:justify-end">
+          {/* Téléphone : les actions secondaires sont rangées derrière « ••• ». */}
+          <div id="guest-more-actions" className={`${moreOpen ? 'flex' : 'hidden'} order-last w-full flex-wrap gap-3 sm:contents`}>
           {notInvited.length > 0 && (
             <Button
               variant="outline"
@@ -549,8 +552,19 @@ export default function Guests() {
           <Button variant="outline" onClick={handleExport} disabled={guests.length === 0}>
             Exporter
           </Button>
+          </div>
           <Button variant="gradient" onClick={() => setAddFormOpen(true)}>
             Ajouter un invité
+          </Button>
+          <Button
+            variant="outline"
+            className="px-3 sm:hidden"
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-label="Autres actions"
+            aria-expanded={moreOpen}
+            aria-controls="guest-more-actions"
+          >
+            <Ellipsis className="h-5 w-5" />
           </Button>
         </div>
       </div>
@@ -571,7 +585,7 @@ export default function Guests() {
               href={`https://wa.me/?text=${encodeURIComponent(`Inscrivez-vous à ${selectedEvent.name} ici : ${registrationUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-gradient px-4 text-sm font-semibold text-white hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-ink hover:border-faint"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               WhatsApp
@@ -729,13 +743,15 @@ export default function Guests() {
           {!loading && pagination.items.map((guest) => (
             <article key={guest.id} className="space-y-3 p-4">
               <div className="flex items-start gap-3">
-                <input
-                  type="checkbox"
-                  checked={selected.has(guest.id)}
-                  onChange={() => toggleSelected(guest.id)}
-                  aria-label={`Sélectionner ${guest.fullName}`}
-                  className="mt-1 h-4 w-4 rounded border-border accent-brand-purple"
-                />
+                <label className="-m-2.5 grid h-11 w-11 shrink-0 cursor-pointer place-items-center">
+                  <input
+                    type="checkbox"
+                    checked={selected.has(guest.id)}
+                    onChange={() => toggleSelected(guest.id)}
+                    aria-label={`Sélectionner ${guest.fullName}`}
+                    className="h-5 w-5 rounded border-border accent-brand-purple"
+                  />
+                </label>
                 <Avatar name={guest.fullName} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-ink">{guest.fullName}{guest.seats > 1 && <span className="ml-1.5 text-xs font-normal text-faint">· {guest.seats} places</span>}{guest.isVip && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">VIP</span>}</p>
@@ -748,7 +764,7 @@ export default function Guests() {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted sm:pl-7">
                 <span>{groupNameById(guest.groupId)}</span>
                 <InvitationStatus guest={guest} published={eventPublished} />
-                <span>{accompanyingByGuest[guest.id] ?? '–'} accompagnant(s)</span>
+                <span>Accomp. {accompanyingByGuest[guest.id] ?? '–'}</span>
                 {hasExtra && <span>Cocktail : {guest.extra === true ? 'oui' : guest.extra === false ? 'non' : '—'}</span>}
               </div>
               <div className="flex justify-end gap-1 sm:pl-7">
@@ -757,7 +773,7 @@ export default function Guests() {
                     type="button"
                     onClick={() => handleSendInvitation(guest)}
                     aria-label={`Envoyer l'invitation à ${guest.fullName}`}
-                    className="rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
+                    className="grid place-items-center rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
                   >
                     <Send className="h-4 w-4" />
                   </button>
@@ -766,7 +782,7 @@ export default function Guests() {
                   type="button"
                   onClick={() => handleCopyLink(guest)}
                   aria-label={`Copier le lien d'invitation de ${guest.fullName}`}
-                  className="rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
+                  className="grid place-items-center rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
                 >
                   <Link2 className="h-4 w-4" />
                 </button>
@@ -774,7 +790,7 @@ export default function Guests() {
                   type="button"
                   onClick={() => setEditingGuest(guest)}
                   aria-label={`Modifier ${guest.fullName}`}
-                  className="rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
+                  className="grid place-items-center rounded-lg p-2 text-faint hover:bg-surface-2 hover:text-brand-purple"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -782,7 +798,7 @@ export default function Guests() {
                   type="button"
                   onClick={() => setDeletingGuest(guest)}
                   aria-label={`Supprimer ${guest.fullName}`}
-                  className="rounded-lg p-2 text-faint hover:bg-danger/10 hover:text-danger"
+                  className="grid place-items-center rounded-lg p-2 text-faint hover:bg-danger/10 hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -844,6 +860,7 @@ export default function Guests() {
                         type="checkbox"
                         checked={selected.has(guest.id)}
                         onChange={() => toggleSelected(guest.id)}
+                        aria-label={`Sélectionner ${guest.fullName}`}
                         className="h-4 w-4 rounded border-border accent-brand-purple"
                       />
                     </td>

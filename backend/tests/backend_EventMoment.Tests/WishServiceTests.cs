@@ -44,7 +44,7 @@ public class WishServiceTests
 
         Assert.Equal("Grâce", (await Service().GetPublicAsync(page.Slug))!.DisplayName);
         Assert.NotNull(await Service().CreatePublicAsync(page.Slug, Wish(" Joyeux Noël ! ", "  Paul ")));
-        Assert.NotNull(await Service().CreatePublicAsync(page.Slug, Wish("Bonne année", " ")));
+        Assert.NotNull(await Service().CreatePublicAsync(page.Slug.ToUpperInvariant(), Wish("Bonne année", " "))); // majuscules tapées à la main
 
         var mine = await Inbox(owner);
         Assert.Equal("Joyeux Noël !", Assert.Single(mine, w => w.AuthorName == "Paul").Message);
@@ -98,6 +98,7 @@ public class WishServiceTests
     [InlineData("Espèce de c0nn4rd !", WishFilter.RefusedMessage)]
     [InlineData("Bande de crétins", WishFilter.RefusedMessage)]
     [InlineData("Bonne année 2026-2027, rendez-vous le 25-12-2026", null)]
+    [InlineData("Je suis crevé mais heureux, joyeux Noël", null)]
     [InlineData("Continue de communiquer ta joie, mon ndolo unique", null)]
     public void Filter_RefusesContactsAndInsultsOnly(string text, string? expected) =>
         Assert.Equal(expected, WishFilter.Check(text));

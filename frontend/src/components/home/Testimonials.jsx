@@ -28,7 +28,7 @@ export default function Testimonials() {
   return (
     <section className="relative overflow-hidden">
       <BrandBackdrop side="left" />
-      <div className="relative mx-auto max-w-7xl px-6 py-20">
+      <div className="relative mx-auto max-w-7xl px-6 py-12 sm:py-20">
         <SectionHeader
           eyebrow={t("Témoignages")}
           title={t("Ils ont créé leur moment")}

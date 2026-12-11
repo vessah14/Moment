@@ -73,7 +73,7 @@ function SiteLayout ({ children }) {
   return (
     <div className='flex min-h-svh flex-col'>
       <Header />
-      <main className='flex-1'>{children}</main>
+      <main className='touch-ui flex-1'>{children}</main>
       <Footer />
     </div>
   )

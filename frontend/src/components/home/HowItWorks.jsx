@@ -23,7 +23,7 @@ function Ticks({ items }) {
 
 function Step({ n, label, title, text, ticks, visual, reverse }) {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+    <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
       <div className={reverse ? 'lg:order-2' : ''}>
         <span className="font-mono text-[0.78rem] font-semibold tracking-widest text-brand-purple">
           {n} · {label}
@@ -34,7 +34,7 @@ function Step({ n, label, title, text, ticks, visual, reverse }) {
       </div>
       <div
         aria-hidden="true"
-        className="relative grid min-h-[380px] place-items-center overflow-hidden rounded-3xl border border-border-soft p-6"
+        className="relative grid max-h-72 place-items-center content-start overflow-hidden rounded-3xl border border-border-soft p-4 sm:max-h-none sm:min-h-[380px] sm:content-center sm:p-6"
         style={{ background: 'linear-gradient(160deg, var(--color-surface-2), var(--color-surface))' }}
       >
         {visual}
@@ -186,12 +186,12 @@ function WelcomeVisual() {
 export default function HowItWorks() {
   return (
     <section id="comment" className="relative scroll-mt-20" aria-labelledby="how-heading">
-      <div className="mx-auto max-w-7xl px-6 py-20">
-        <SectionHeader id="how-heading" eyebrow={t("Comment ça marche")} title={t("De l'idée à l'accueil, en trois temps")} className="mb-12">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:py-20">
+        <SectionHeader id="how-heading" eyebrow={t("Comment ça marche")} title={t("De l'idée à l'accueil, en trois temps")} className="mb-8 sm:mb-12">
           {t("Pas besoin de graphiste ni de développeur. Tout se fait depuis votre téléphone.")}
         </SectionHeader>
 
-        <div className="grid gap-20">
+        <div className="grid gap-12 sm:gap-20">
           <Step
             n="01"
             label={t("CRÉER")}

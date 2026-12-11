@@ -154,7 +154,7 @@ export default function ModelStep({
           <button
             type="button"
             onClick={onUpgrade}
-            className="min-h-11 rounded-xl bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-4 text-sm font-bold text-white"
+            className="min-h-11 rounded-xl bg-brand-gradient px-4 text-sm font-bold text-white"
           >
             Activer Premium
           </button>

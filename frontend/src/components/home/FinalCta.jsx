@@ -23,7 +23,7 @@ export default function FinalCta() {
           <h2 className="text-4xl leading-[1.05] font-bold tracking-tight text-ink sm:text-5xl">
             {t("Votre prochain événement")}
             <br />
-            <span className="bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] bg-clip-text text-transparent">
+            <span className="bg-[linear-gradient(100deg,#E8551A_0%,#E2337E_50%,#6C4BF4_100%)] bg-clip-text text-transparent">
               {t("commence ici.")}
             </span>
           </h2>

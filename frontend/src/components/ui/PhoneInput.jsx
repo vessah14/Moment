@@ -40,6 +40,7 @@ export default function PhoneInput({ value, onChange, className = '', ...props }
         type="button"
         onClick={() => setOpen((v) => !v)}
         title={country?.name ?? 'Choisir un indicatif'}
+        aria-label={country?.name ?? 'Choisir un indicatif'}
         className="absolute top-1/2 left-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md transition hover:bg-surface-2"
       >
         <FlagIcon iso={country?.iso} className="h-3.5 w-5 object-cover" />
@@ -48,7 +49,7 @@ export default function PhoneInput({ value, onChange, className = '', ...props }
         type="tel"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="+221 77 000 00 00"
+        placeholder="+237 6 90 00 00 00"
         className={`w-full rounded-lg border border-border bg-surface py-3 pr-4 pl-11 text-sm text-ink placeholder:text-faint outline-none focus:border-brand-purple ${className}`}
         {...props}
       />
@@ -61,13 +62,13 @@ export default function PhoneInput({ value, onChange, className = '', ...props }
             onClick={() => setOpen(false)}
             className="fixed inset-0 z-40 cursor-default"
           />
-          <div className="absolute top-full left-0 z-50 mt-2 w-64 rounded-xl border border-border-soft bg-panel p-2 shadow-xl">
+          <div className="pop-in absolute top-full left-0 origin-top-left z-50 mt-2 w-64 rounded-xl border border-border-soft bg-panel p-2 shadow-xl">
             <input
               type="search"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nom, code (SN) ou indicatif (221)"
+              placeholder="Nom, code (CM) ou indicatif (237)"
               className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink placeholder:text-faint outline-none focus:border-brand-purple"
             />
             <div className="mt-2 max-h-56 overflow-y-auto">

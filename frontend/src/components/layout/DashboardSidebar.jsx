@@ -122,7 +122,7 @@ export default function DashboardSidebar({ open, onClose }) {
       {open && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fade-in fixed inset-0 z-40 bg-black/60 lg:hidden"
         />
       )}
 
@@ -156,7 +156,8 @@ export default function DashboardSidebar({ open, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-muted hover:bg-surface-2 lg:hidden"
+            aria-label="Fermer le menu"
+            className="grid place-items-center rounded-lg p-1.5 text-muted hover:bg-surface-2 lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -181,7 +182,7 @@ export default function DashboardSidebar({ open, onClose }) {
                   onClick={onClose}
                   title={item.label}
                   className={({ isActive }) =>
-                    `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    `group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                       collapsed ? 'lg:justify-center lg:px-2' : ''
                     } ${
                       isActive
@@ -196,7 +197,7 @@ export default function DashboardSidebar({ open, onClose }) {
                   </span>
                   {badge > 0 && (
                     <span
-                      className={`rounded-full bg-brand-purple/20 px-2 py-0.5 text-xs font-semibold text-brand-purple ${
+                      className={`rounded-full bg-brand-purple/20 px-2 py-0.5 text-xs font-semibold text-brand-purple group-aria-[current=page]:bg-white/20 group-aria-[current=page]:text-white ${
                         collapsed ? 'lg:hidden' : ''
                       }`}
                     >

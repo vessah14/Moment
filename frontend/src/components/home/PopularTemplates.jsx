@@ -81,7 +81,7 @@ export default function PopularTemplates() {
 
   return (
     <section id="modeles" className="relative scroll-mt-20" aria-labelledby="popular-heading">
-      <div className="mx-auto max-w-7xl px-6 pt-20">
+      <div className="mx-auto max-w-7xl px-6 pt-12 sm:pt-20">
         <SectionHeader id="popular-heading" eyebrow={t("Modèles")} title={t('{n} modèles premium, dessinés pour nos fêtes', { n: PREMIUM.length })}>
           {t("Toghu, Ndop, wax, mosquée, église, campus, stade… Chaque modèle a ses couleurs, son ouverture animée et sa musique.")}
         </SectionHeader>
@@ -129,7 +129,7 @@ export default function PopularTemplates() {
         </button>
       </div>
 
-      <p className="pb-16 text-center">
+      <p className="pb-8 text-center sm:pb-16">
         <Link
           to="/modeles"
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-soft px-5 text-sm font-semibold text-ink transition hover:border-brand-purple"

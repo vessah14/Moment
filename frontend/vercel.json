@@ -31,7 +31,7 @@
       "dest": "https://api.tbfmoment.com/share/e/$1"
     },
     {
-      "src": "/v/([a-z0-9._-]+)/?",
+      "src": "/v/([A-Za-z0-9._-]+)/?",
       "has": [
         {
           "type": "header",

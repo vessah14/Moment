@@ -84,7 +84,7 @@ export default function SasPayUpgradeDialog ({
 
   return createPortal(
     <div
-      className='fixed inset-0 z-100 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6'
+      className='fade-in touch-ui fixed inset-0 z-100 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6'
       onClick={e => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -93,7 +93,7 @@ export default function SasPayUpgradeDialog ({
         role='dialog'
         aria-modal='true'
         aria-labelledby='upgrade-title'
-        className='max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border-soft bg-bg p-6 shadow-2xl outline-none sm:rounded-2xl'
+        className='dialog-in max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border-soft bg-bg p-6 shadow-2xl outline-none sm:rounded-2xl'
       >
         <div className='flex items-start justify-between gap-4'>
           <div>
@@ -200,7 +200,7 @@ export default function SasPayUpgradeDialog ({
             <button
               type='submit'
               disabled={!selectedId || state === 'sending'}
-              className='rounded-xl bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-5 py-2.5 text-sm font-semibold text-white shadow-md disabled:opacity-50'
+              className='rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md disabled:opacity-50'
             >
               {state === 'sending'
                 ? 'Redirection vers SasPay…'

@@ -107,7 +107,7 @@ export default function EventCard ({
                 to={action.to}
                 target={action.external ? '_blank' : undefined}
                 rel={action.external ? 'noopener noreferrer' : undefined}
-                className={`flex-1 rounded-lg border px-3 py-2 text-center text-xs font-medium transition ${
+                className={`flex flex-1 items-center justify-center rounded-lg border px-3 py-2 text-center text-xs font-medium transition ${
                   action.highlight
                     ? 'border-brand-purple bg-brand-purple/10 text-brand-purple'
                     : 'border-border text-muted hover:border-faint hover:text-ink'
@@ -120,7 +120,7 @@ export default function EventCard ({
                 key={action.label}
                 type='button'
                 onClick={action.onClick}
-                className={`flex-1 rounded-lg border px-3 py-2 text-center text-xs font-medium transition ${
+                className={`flex flex-1 items-center justify-center rounded-lg border px-3 py-2 text-center text-xs font-medium transition ${
                   action.danger
                     ? 'border-danger/40 text-danger hover:bg-danger/10'
                     : action.highlight

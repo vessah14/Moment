@@ -21,7 +21,7 @@ namespace backend_EventMoment.Services
             "connard", "connasse", "salope", "salaud", "pute", "putain", "encule", "enculer", "batard", "fdp", "ntm",
             "nique", "niquer", "pd", "pede", "tapette", "gouine", "bouffon", "abruti", "debile", "mongol", "cretin",
             "imbecile", "idiot", "con", "conne", "merde", "chienne", "grosse vache", "tchip", "mbout", "mougou",
-            "bordel", "suicide", "creve", "je vais te tuer", "va mourir", "sorcier", "sorciere", "fuck", "shit", "bitch",
+            "bordel", "suicide", "va crever", "je vais te tuer", "va mourir", "sorcier", "sorciere", "fuck", "shit", "bitch",
         };
 
         // Message de refus, ou null si le texte peut partir.

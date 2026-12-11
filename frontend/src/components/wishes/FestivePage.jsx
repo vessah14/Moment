@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../../i18n'
 import { wishTarget, wishYear } from '../../utils/wishes'
+import { useCookieConsent } from '../layout/CookieConsent'
 import { SkyFx } from './skyFx'
 import './wishes.css'
 
@@ -117,6 +118,7 @@ function TopDeco({ theme }) {
 export default function FestivePage({ theme = 'noel', midnight, overlay, children }) {
   const canvas = useRef(null)
   const sky = useRef(null)
+  const consent = useCookieConsent()
   useEffect(() => {
     sky.current = new SkyFx(canvas.current, theme)
     return () => sky.current.destroy()
@@ -129,7 +131,7 @@ export default function FestivePage({ theme = 'noel', midnight, overlay, childre
   }
 
   return (
-    <div className={`lv ${theme === 'noel' ? 'noel' : 'ny'}`} onPointerDown={launch}>
+    <div className={`lv ${theme === 'noel' ? 'noel' : 'ny'} ${consent ? '' : 'lv-cookies'}`} onPointerDown={launch}>
       <canvas ref={canvas} className="lv-sky" aria-hidden="true" />
       <TopDeco theme={theme} />
       <main className="lv-scroll">

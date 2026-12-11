@@ -42,6 +42,7 @@ export default function MyEvents () {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [deletingEvent, setDeletingEvent] = useState(null)
+  const [unpublishingEvent, setUnpublishingEvent] = useState(null)
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [sharingEvent, setSharingEvent] = useState(null)
   // Arrivée depuis l'assistant : l'événement créé ou modifié est mis en évidence quelques
@@ -154,11 +155,7 @@ export default function MyEvents () {
     )
 
   const handleUnpublish = event => {
-    const confirmed = window.confirm(
-      `Dépublier le site de « ${event.name} » ? Il ne sera plus accessible au public, mais vous pourrez le republier plus tard.`
-    )
-    if (!confirmed) return
-
+    setUnpublishingEvent(null)
     return runAction(
       () => updateEvent(event.id, toUpdateDto(event, { status: 'Brouillon' })),
       `« ${event.name} » n'est plus en ligne. Il est repassé en brouillon.`
@@ -229,9 +226,7 @@ export default function MyEvents () {
         <div>
           <h1 className='text-3xl font-bold text-ink'>Mes événements</h1>
           <p className='mt-1.5 text-muted'>
-            {activeEvents.filter(e => e.status === 'Publie').length} actifs ·{' '}
-            {activeEvents.filter(e => e.status === 'Brouillon').length}{' '}
-            brouillon(s)
+            {`${activeEvents.filter(e => e.status === 'Publie').length} en ligne · ${activeEvents.filter(e => e.status === 'Brouillon').length} en brouillon`}
           </p>
         </div>
         <div className='flex gap-3'>
@@ -404,7 +399,7 @@ export default function MyEvents () {
                         {
                           label: 'Dépublier',
                           danger: true,
-                          onClick: () => handleUnpublish(event)
+                          onClick: () => setUnpublishingEvent(event)
                         },
                         {
                           label: 'Personnaliser',
@@ -445,6 +440,14 @@ export default function MyEvents () {
           />
         )}
       </Dialog>
+      <ConfirmDialog
+        open={Boolean(unpublishingEvent)}
+        title="Dépublier cet événement ?"
+        message={`Le site de « ${unpublishingEvent?.name ?? ''} » ne sera plus accessible au public, mais vous pourrez le republier plus tard.`}
+        confirmLabel="Dépublier"
+        onConfirm={() => handleUnpublish(unpublishingEvent)}
+        onClose={() => setUnpublishingEvent(null)}
+      />
       <ConfirmDialog
         open={Boolean(deletingEvent)}
         title="Supprimer cet événement ?"

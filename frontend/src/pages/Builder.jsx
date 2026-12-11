@@ -685,7 +685,7 @@ export default function Builder() {
 
   return (
     <div className="flex h-dvh min-h-0 flex-col">
-      <div className="flex shrink-0 items-center gap-2 border-b border-border-soft/60 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
+      <div className="touch-ui flex shrink-0 items-center gap-2 border-b border-border-soft/60 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3">
         {previewMode ? (
           <>
             <div className="min-w-0">

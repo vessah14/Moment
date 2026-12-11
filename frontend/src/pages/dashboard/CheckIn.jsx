@@ -686,7 +686,7 @@ export default function CheckIn () {
               type='button'
               disabled={loading || !selectedEventId}
               onClick={() => startScan()}
-              className='flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-5 py-4 text-base font-bold text-white shadow-md transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50'
+              className='flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-brand-gradient px-5 py-4 text-base font-bold text-white shadow-md transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50'
             >
               <QrCode className='h-6 w-6' />
               Scanner les billets

@@ -14,7 +14,7 @@ export default function CostCalculator() {
 
   return (
     <section id="economies" aria-labelledby={`${ids}-t`} className="relative">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-20">
         <SectionHeader id={`${ids}-t`} eyebrow={t("Faites le calcul")} title={t("Combien coûtent vos invitations ?")}>
           {t("Comparez avec des cartons imprimés, en mettant vos propres prix.")}
         </SectionHeader>
