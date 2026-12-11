@@ -31,8 +31,9 @@
 .lv-ava{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7)}
 .lv-head small{display:block;font-size:13px;opacity:.85}
 .lv-head b{display:block;font-size:18px;line-height:1.2}
-.lv-body{position:relative;padding:4px 18px 18px}
-.lv-body textarea{width:100%;min-height:150px;border:0;background:transparent;resize:none;font-size:19px;font-weight:600;line-height:1.45;color:#2A1B4A;padding:14px 0 40px;outline:none}
+/* Place du compteur et du dé hors du champ : dans son padding, elle défilerait avec le texte. */
+.lv-body{position:relative;padding:4px 18px 60px}
+.lv-body textarea{display:block;width:100%;min-height:124px;border:0;background:transparent;resize:none;font-size:19px;font-weight:600;line-height:1.45;color:#2A1B4A;padding:14px 0 0;outline:none}
 .lv-body textarea::placeholder{color:#A99BC0}
 .lv-dice{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:#EFE6FA;font-size:22px;display:flex;align-items:center;justify-content:center}
 .lv-count{position:absolute;left:18px;bottom:24px;font-size:12px;color:#7A6A9A;font-variant-numeric:tabular-nums}
