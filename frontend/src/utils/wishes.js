@@ -19,6 +19,16 @@ export function slugFromName(name) {
 }
 
 export const wishUrl = (slug) => `${siteUrl()}/v/${slug}`
+
+// Nom du proche, écrit dans le lien (?pour=Marie). N'importe qui peut modifier un lien :
+// des lettres seulement, ni adresse web ni numéro sur la page du propriétaire.
+export const RECIPIENT_MAX = 30
+export function cleanRecipient(raw) {
+  const name = (raw ?? '').normalize('NFC').replace(/’/g, "'").replace(/\s+/g, ' ').trim()
+  return name.length <= RECIPIENT_MAX && /^\p{L}[\p{L}\p{M}' -]*$/u.test(name) ? name : ''
+}
+export const personalWishUrl = (slug, name) => `${wishUrl(slug)}?pour=${encodeURIComponent(name).replace(/'/g, '%27')}`
+
 export const shortWishUrl = (slug) => wishUrl(slug).replace(/^https?:\/\//, '')
 
 // Idées proposées par le bouton 🎲 (textes à traduire, {year} à remplacer).

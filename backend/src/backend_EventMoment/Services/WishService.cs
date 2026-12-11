@@ -295,8 +295,7 @@ namespace backend_EventMoment.Services
             var page = await FindOpenPageAsync(slug);
             if (page == null)
                 return null;
-            var count = await _context.Wishes.IgnoreQueryFilters().CountAsync(w => w.OrganizerId == page.OrganizerId);
-            return new PublicWishPageDto(page.Slug, page.DisplayName, page.Theme, count, page.IsBusiness, page.LogoUrl, page.Color,
+            return new PublicWishPageDto(page.Slug, page.DisplayName, page.Theme, page.IsBusiness, page.LogoUrl, page.Color,
                 page.Greeting, page.Greeting == null ? null : page.GreetingPhotoUrl);
         }
 

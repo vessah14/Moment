@@ -131,6 +131,7 @@ label.lv-tile{cursor:pointer}
 .lv-greeting div{padding:20px 18px 18px;display:flex;flex-direction:column;gap:12px}
 .lv-greeting p{margin:0;font-size:18px;font-weight:600;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .lv-greeting .lv-script{font-size:34px;line-height:1.15;color:#B81E33;text-align:right;overflow-wrap:anywhere}
+.lv-greeting .lv-for{font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 .lv-greeting h1{margin:0;font-size:14px;color:#6A5A8A}
 .lv-head h2{margin:0;min-width:0;overflow-wrap:anywhere}
 @media (max-width:374px){.lv-title{font-size:26px}.lv-slug small{font-size:13px}}

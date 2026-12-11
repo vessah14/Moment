@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SLUG_PATTERN, slugFromName, wishTarget, wishYear } from './wishes'
+import { cleanRecipient, personalWishUrl, SLUG_PATTERN, slugFromName, wishTarget, wishYear } from './wishes'
 
 describe('liens de vœux', () => {
   it('vise le prochain minuit de fête, à l’heure de Douala', () => {
@@ -13,5 +13,15 @@ describe('liens de vœux', () => {
     expect(slugFromName('Mr Descapo')).toBe('mrdescapo')
     expect(slugFromName('Grâce-Éléonore de la Fontaine')).toMatch(SLUG_PATTERN)
     expect(slugFromName('😀')).toBe('')
+  })
+
+  it('accepte un nom dans le lien, mais ni adresse ni numéro', () => {
+    for (const name of ['Marie', 'Tonton Paul', 'Anne-Éloïse', "N'Guessan"]) {
+      expect(cleanRecipient(new URL(personalWishUrl('grace', name)).searchParams.get('pour'))).toBe(name)
+    }
+    expect(cleanRecipient('  Maman   chérie ')).toBe('Maman chérie')
+    for (const bad of [null, '', '   ', 'site.com', 'http://x', '699112233', '<b>x</b>', 'a'.repeat(31)]) {
+      expect(cleanRecipient(bad)).toBe('')
+    }
   })
 })

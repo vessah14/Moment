@@ -6,6 +6,7 @@ import { ConfirmDialog } from '../components/ui/Dialog'
 import BrandFields from '../components/wishes/BrandFields'
 import FestivePage from '../components/wishes/FestivePage'
 import GreetingForm from '../components/wishes/GreetingForm'
+import PersonalLink from '../components/wishes/PersonalLink'
 import PrintOrder from '../components/wishes/PrintOrder'
 import { linkImage, recapImage, shareImage, wishImage, wishInvite } from '../components/wishes/storyImage'
 import { locale, t } from '../i18n'
@@ -57,7 +58,7 @@ export default function MyWishes() {
   const [page, setPage] = useState(null)
   const [wishes, setWishes] = useState([])
   const [loadError, setLoadError] = useState('')
-  const [sheet, setSheet] = useState(isNew ? { type: 'link' } : null) // link | wish (id) | recap | print | greet | greeting
+  const [sheet, setSheet] = useState(isNew ? { type: 'link' } : null) // link | wish (id) | recap | print | greet | greeting | person
   const [image, setImage] = useState(null)
   const [favoriteId, setFavoriteId] = useState(() => readStored(FAVORITE_KEY, null))
   const [confirm, setConfirm] = useState(null) // delete | block
@@ -159,9 +160,9 @@ export default function MyWishes() {
     }
   }
 
-  async function copyLink() {
+  async function copyLink(link = url) {
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(link)
       setToast(t('Lien copié'))
     } catch {
       setToast(t('Copie impossible : sélectionne le lien pour le copier.'))
@@ -228,6 +229,7 @@ export default function MyWishes() {
     print: t('Imprime tes vœux 🖨️'),
     greet: t('Mes vœux à mes proches ✍️'),
     greeting: t('Tes vœux sont en ligne ! 🎉'),
+    person: t('Au nom d’un proche 💛'),
     wish: opened && author(opened),
   }[sheet?.type]
 
@@ -237,6 +239,8 @@ export default function MyWishes() {
         <Sheet label={sheetTitle} onClose={closeSheet}>
           {sheet.type === 'print' ? (
             <PrintOrder wishes={wishes} onClose={closeSheet} />
+          ) : sheet.type === 'person' ? (
+            <PersonalLink page={page} onCopy={copyLink} onClose={closeSheet} />
           ) : sheet.type === 'greet' ? (
             <GreetingForm
               page={page}
@@ -271,6 +275,7 @@ export default function MyWishes() {
                 <>
                   <button type="button" className="lv-big" disabled={!image || busy} onClick={() => share('mes-voeux-tbf', greetingText)}>{t('📲 Mettre en statut ou story')}</button>
                   <a className="lv-ghost" href={`https://wa.me/?text=${encodeURIComponent(greetingText)}`} target="_blank" rel="noopener noreferrer">{t('Envoyer à mes proches sur WhatsApp')}</a>
+                  <button type="button" className="lv-ghost" onClick={() => setSheet({ type: 'person' })}>{t('Envoyer au nom d’un proche 💛')}</button>
                   <Link className="lv-link" to={`/v/${page.slug}`}>{t('Voir ma page')}</Link>
                 </>
               )}
@@ -328,7 +333,7 @@ export default function MyWishes() {
 
       <div className="lv-linkbox">
         <span translate="no">{shortWishUrl(page.slug)}</span>
-        <button type="button" onClick={copyLink}>{t('Copier')}</button>
+        <button type="button" onClick={() => copyLink()}>{t('Copier')}</button>
       </div>
       <button type="button" className="lv-big" onClick={() => setSheet({ type: 'link' })}>{t('📲 Partager mon lien')}</button>
       <button type="button" className="lv-tile" onClick={() => setSheet({ type: 'greet' })}>
@@ -339,6 +344,16 @@ export default function MyWishes() {
         </span>
         <span aria-hidden="true">›</span>
       </button>
+      {page.greeting && (
+        <button type="button" className="lv-tile" onClick={() => setSheet({ type: 'person' })}>
+          <span className="env" aria-hidden="true">💛</span>
+          <span className="lv-grow">
+            <b>{t('Envoyer au nom d’un proche')}</b>
+            <small>{t('Un lien avec son nom, par exemple « Pour Marie »')}</small>
+          </span>
+          <span aria-hidden="true">›</span>
+        </button>
+      )}
 
       {wishes.length === 0 ? (
         <div className="lv-ok">

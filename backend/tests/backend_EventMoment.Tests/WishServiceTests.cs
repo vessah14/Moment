@@ -50,6 +50,12 @@ public class WishServiceTests
         Assert.Equal("Joyeux Noël !", Assert.Single(mine, w => w.AuthorName == "Paul").Message);
         Assert.Single(mine, w => w.AuthorName == null);
 
+        // La page publique ne dit rien des vœux reçus : ni texte, ni auteur, ni nombre.
+        Assert.DoesNotContain(typeof(PublicWishPageDto).GetProperties(), p => p.Name.Contains("Wish"));
+        var shown = System.Text.Json.JsonSerializer.Serialize(await Service().GetPublicAsync(page.Slug));
+        Assert.DoesNotContain("Paul", shown);
+        Assert.DoesNotContain("Joyeux", shown);
+
         Assert.Empty(await Inbox(other));
         Assert.False(await Service(other).DeleteAsync(mine[0].Id, other));
         Assert.False(await Service(other).ThankAsync(mine[0].Id, other));

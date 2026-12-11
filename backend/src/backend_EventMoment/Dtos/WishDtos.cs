@@ -81,7 +81,8 @@ namespace backend_EventMoment.Dtos
     public record WishPageDto(string Slug, string DisplayName, bool IsOpen, string Theme, bool EmailAlerts, bool IsSuspended,
         bool IsBusiness, string? LogoUrl, string? Color, string? Greeting, string? GreetingPhotoUrl);
 
-    public record PublicWishPageDto(string Slug, string DisplayName, string Theme, int WishCount,
+    // Rien sur les vœux reçus, pas même leur nombre : ils sont au propriétaire seul.
+    public record PublicWishPageDto(string Slug, string DisplayName, string Theme,
         bool IsBusiness, string? LogoUrl, string? Color, string? Greeting, string? GreetingPhotoUrl);
 
     public record WishDto(Guid Id, string? AuthorName, string Message, bool IsRead, bool IsThanked, bool IsReported, DateTimeOffset CreatedAt);

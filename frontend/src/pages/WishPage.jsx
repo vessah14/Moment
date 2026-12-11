@@ -6,7 +6,7 @@ import FestivePage, { CountdownChip } from '../components/wishes/FestivePage'
 import { wishInvite } from '../components/wishes/storyImage'
 import { t } from '../i18n'
 import { useSeo } from '../utils/seo'
-import { BUSINESS_WISH_IDEAS, readSentWishes, rememberSentWish, SIGNATURE_MAX, WISH_IDEAS, WISH_MAX, wishYear } from '../utils/wishes'
+import { BUSINESS_WISH_IDEAS, cleanRecipient, readSentWishes, rememberSentWish, SIGNATURE_MAX, WISH_IDEAS, WISH_MAX, wishYear } from '../utils/wishes'
 
 const initials = (name) => name.split(/\s+/).map((part) => [...part][0] ?? '').join('').slice(0, 2).toUpperCase()
 
@@ -16,6 +16,7 @@ export default function WishPage() {
   const [params] = useSearchParams()
   // ?minuit=test : minuit simulé 12 secondes après l'ouverture.
   const [midnight] = useState(() => (params.get('minuit') === 'test' ? Date.now() + 12_000 : undefined))
+  const recipient = cleanRecipient(params.get('pour'))
   const [page, setPage] = useState(null)
   const [loadError, setLoadError] = useState('')
   const [message, setMessage] = useState('')
@@ -141,6 +142,7 @@ export default function WishPage() {
             {page.greetingPhotoUrl && <img src={mediaUrl(page.greetingPhotoUrl)} alt={t('Photo de {name}', { name })} />}
             <div>
               <h1>{noel ? t('Les vœux de Noël de {name}', { name }) : t('Les vœux de {name} pour {year}', { name, year })}</h1>
+              {recipient && <b className="lv-for" translate="no">{t('Pour {name},', { name: recipient })}</b>}
               <p translate="no">{page.greeting}</p>
               <span className="lv-script" translate="no">{name}</span>
             </div>
@@ -211,7 +213,7 @@ export default function WishPage() {
             ? signed ? t('{name} verra votre prénom.', { name }) : t('🔒 Anonyme : {name} ne saura pas qui a écrit.', { name })
             : signed ? t('{name} verra ton prénom.', { name }) : t("🔒 Anonyme : {name} ne saura pas que c'est toi.", { name })}
         </p>
-        {page.wishCount > 0 && <p className="lv-note">💌 {t('Vœux déjà reçus : {n}', { n: page.wishCount })}</p>}
+        <p className="lv-note">{business ? t('💌 Votre message va seulement à {name} : il ne s’affiche pas ici.', { name }) : t('💌 Ton vœu va seulement à {name} : il ne s’affiche pas ici.', { name })}</p>
       </form>
       {createLink}
       {report ? (
