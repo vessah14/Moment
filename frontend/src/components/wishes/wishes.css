@@ -1,7 +1,7 @@
 /* Pages des liens de vœux (/voeux, /v/…, /mes-voeux) : mobile d'abord, une colonne, gros boutons. */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Great+Vibes&display=swap");
 
-.lv{position:fixed;inset:0;overflow:hidden;color:#F4F1FF;background:#140818;font-family:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55;text-align:left}
+.lv{position:fixed;inset:0;overflow:hidden;color:#54233f;background:#fff9fc;font-family:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.55;text-align:left}
 .lv *{box-sizing:border-box}
 :where(.lv) h1,:where(.lv) h2{font-family:inherit}
 :where(.lv) button,:where(.lv) input,:where(.lv) textarea{font:inherit;color:inherit}
@@ -21,36 +21,36 @@
 .lv-countdown small{font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#C9C2EE}
 @keyframes lv-beat{from{transform:scale(1.6);opacity:0}}
 .lv-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-.lv.noel .lv-scroll{background:linear-gradient(180deg,#7A1630 0%,#3A0F2E 45%,#140818 100%)}
-.lv.ny .lv-scroll{background:linear-gradient(180deg,#3B2A90 0%,#1E1460 45%,#0B0824 100%)}
-.lv-wrap{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:84px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;gap:16px}
-.lv-card{background:#FFF8EC;color:#2A1B4A;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -25px #000}
+.lv.noel .lv-scroll{background:linear-gradient(180deg,#fff 0%,#fff8fb 43%,#f8c9dc 100%)}
+.lv.ny .lv-scroll{background:linear-gradient(180deg,#fff 0%,#fff8fb 43%,#f8c9dc 100%)}
+.lv-wrap{position:relative;z-index:2;max-width:800px;margin:0 auto;padding:84px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;gap:24px}
+.lv-card{background:#fff;color:#48213b;border:1px solid #f5c9dc;border-radius:30px;overflow:hidden;box-shadow:0 24px 55px -25px #bd547b55}
 .lv-head{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff}
-.lv.noel .lv-head{background:linear-gradient(100deg,#D7263D,#B81E33 60%,#1E8E5A)}
+.lv.noel .lv-head{background:linear-gradient(100deg,#df5790,#b92361)}
 .lv.ny .lv-head{background:linear-gradient(100deg,#FF7A3D,#E2397E 55%,#6C4BF4)}
-.lv-ava{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7)}
+.lv-ava{width:72px;height:72px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7)}
 .lv-head small{display:block;font-size:13px;opacity:.85}
-.lv-head b{display:block;font-size:18px;line-height:1.2}
+.lv-head b{display:block;font-size:clamp(20px,4vw,34px);line-height:1.2}
 /* Place du compteur et du dé hors du champ : dans son padding, elle défilerait avec le texte. */
 .lv-body{position:relative;padding:4px 18px 60px}
-.lv-body textarea{display:block;width:100%;min-height:124px;border:0;background:transparent;resize:none;font-size:19px;font-weight:600;line-height:1.45;color:#2A1B4A;padding:14px 0 0;outline:none}
+.lv-body textarea{display:block;width:100%;min-height:210px;border:0;background:transparent;resize:vertical;font-size:clamp(22px,4vw,38px);font-weight:600;line-height:1.45;color:#2A1B4A;padding:14px 0 0;outline:none}
 .lv-body textarea::placeholder{color:#A99BC0}
 .lv-dice{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:#EFE6FA;font-size:22px;display:flex;align-items:center;justify-content:center}
 .lv-count{position:absolute;left:18px;bottom:24px;font-size:12px;color:#7A6A9A;font-variant-numeric:tabular-nums}
 .lv-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
-.lv-seg button{border:0;border-radius:999px;padding:11px 8px;font-weight:700;font-size:15px;background:transparent;color:#fff}
-.lv-seg button[aria-pressed="true"]{background:#fff;color:#2A1B4A}
+.lv-seg button{border:0;border-radius:999px;padding:18px 8px;font-weight:700;font-size:clamp(17px,3vw,28px);background:transparent;color:#75425f}
+.lv-seg button[aria-pressed="true"]{background:#b92361;color:#fff}
 .lv-input{width:100%;border:0;border-radius:16px;padding:14px 16px;font-size:16px;background:rgba(255,255,255,.95);color:#2A1B4A;outline:none}
-.lv-send{border:0;border-radius:999px;padding:18px;font-weight:800;font-size:18px;color:#fff;background:#111;box-shadow:0 12px 30px -12px #000;width:100%}
-.lv.noel .lv-send{background:linear-gradient(100deg,#1E8E5A,#14693F)}
+.lv-send{border:0;border-radius:999px;padding:24px;font-weight:800;font-size:clamp(22px,4vw,36px);color:#fff;background:#111;box-shadow:0 12px 30px -12px #bd547b88;width:100%}
+.lv.noel .lv-send{background:linear-gradient(100deg,#df5790,#b92361)}
 .lv.ny .lv-send{background:linear-gradient(100deg,#FF7A3D,#E2397E 55%,#6C4BF4)}
 .lv-send[disabled],.lv-big[disabled]{opacity:.6}
-.lv-note{margin:0;text-align:center;color:rgba(255,255,255,.8);font-size:13px}
+.lv-note{margin:0;text-align:center;color:#794d68;font-size:clamp(15px,2.6vw,24px)}
 .lv-err{background:#3A1230;border:1px solid #FF5C7A;color:#FFC2CF;border-radius:14px;padding:11px 13px;font-size:14px}
 .lv-big{border:0;border-radius:999px;padding:18px;font-weight:800;font-size:18px;color:#2A1B00;background:linear-gradient(180deg,#FFE59A,#F5C451);width:100%;text-align:center;text-decoration:none;display:block;animation:lv-pulse 2.2s ease-in-out infinite}
 @keyframes lv-pulse{50%{transform:scale(1.03)}}
 .lv-ghost{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:13px 16px;font-weight:700;font-size:15px;width:100%}
-.lv-link{color:rgba(255,255,255,.75);font-size:13px;text-align:center;background:none;border:0;text-decoration:underline;min-height:40px;display:flex;align-items:center;justify-content:center}
+.lv-link{color:#794d68;font-size:16px;text-align:center;background:none;border:0;text-decoration:underline;min-height:40px;display:flex;align-items:center;justify-content:center}
 .lv-chip{align-self:center;background:rgba(0,0,0,.28);color:#FFE59A;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .lv-title{margin:0;text-align:center;color:#fff;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .lv-script{font-family:"Great Vibes","Brush Script MT",cursive;font-weight:400;color:#FFE59A;font-size:46px;line-height:1}
