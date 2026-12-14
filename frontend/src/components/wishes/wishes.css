@@ -22,7 +22,11 @@
 @keyframes lv-beat{from{transform:scale(1.6);opacity:0}}
 .lv-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .lv.noel .lv-scroll{background:linear-gradient(180deg,#fff 0%,#fff8fb 43%,#f8c9dc 100%)}
-.lv.ny .lv-scroll{background:linear-gradient(180deg,#fff 0%,#fff8fb 43%,#f8c9dc 100%)}
+.lv.ny .lv-scroll{background:linear-gradient(180deg,#3B2A90 0%,#1E1460 45%,#0B0824 100%)}
+.lv.ny .lv-title,.lv.ny .lv-ok{color:#fff}
+.lv.ny .lv-note,.lv.ny .lv-link,.lv.ny .lv-steps{color:#E5E1FF}
+.lv.ny .lv-seg button{color:#fff}
+.lv.ny .lv-seg button[aria-pressed="true"]{background:#fff;color:#2A1B4A}
 .lv-wrap{position:relative;z-index:2;max-width:800px;margin:0 auto;padding:84px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;gap:24px}
 .lv-card{background:#fff;color:#48213b;border:1px solid #f5c9dc;border-radius:30px;overflow:hidden;box-shadow:0 24px 55px -25px #bd547b55}
 .lv-head{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff}
