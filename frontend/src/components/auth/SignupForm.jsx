@@ -251,7 +251,7 @@ export default function SignupForm() {
             <span className="h-px flex-1 bg-border-soft" />
           </div>
           <div className="flex flex-col items-center gap-3">
-            <GoogleSignInButton onError={setError} />
+            <GoogleSignInButton onError={setError} mode="signup" />
             {/* La case ci-dessus ne s'applique qu'au formulaire : l'inscription Google vaut acceptation. */}
             <p className="text-center text-xs text-faint">
               {t('En continuant avec Google, vous acceptez les')}{' '}

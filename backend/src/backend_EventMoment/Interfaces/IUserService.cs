@@ -14,6 +14,7 @@ namespace backend_EventMoment.Interfaces
         Task<bool> DeactivateAsync(Guid id);
         Task<LoginResponseDto> LoginAsync(LoginDto dto);
         Task<LoginResponseDto> LoginWithGoogleAsync(GoogleAuthDto dto);
+        Task<LoginResponseDto> SignupWithGoogleAsync(GoogleAuthDto dto);
         Task<LoginResponseDto> LoginWithFacebookAsync(FacebookAuthDto dto);
         Task RequestPasswordResetAsync(DemanderResetPasswordDto dto);
         Task ResetPasswordAsync(ResetPasswordDto dto);

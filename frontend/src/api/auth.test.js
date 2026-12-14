@@ -10,7 +10,7 @@ vi.mock('./client', () => ({
 }))
 
 import { apiFetch, setCurrentUser, setToken } from './client'
-import { login } from './auth'
+import { login, loginWithGoogle, signupWithGoogle } from './auth'
 
 afterEach(() => vi.clearAllMocks())
 
@@ -34,5 +34,27 @@ describe('connexion persistante', () => {
       body: { email: 'user@example.com', password: 'password', rememberMe: false },
     }))
     expect(setToken).toHaveBeenCalledWith('access-token', { persist: false })
+  })
+})
+
+describe('connexion et inscription Google', () => {
+  it('refuse la création de compte depuis le flux de connexion', async () => {
+    await loginWithGoogle('google-access-token')
+
+    expect(apiFetch).toHaveBeenCalledWith('/users/oauth/google', {
+      method: 'POST',
+      auth: false,
+      body: { accessToken: 'google-access-token' },
+    })
+  })
+
+  it('utilise le flux d’inscription Google dédié', async () => {
+    await signupWithGoogle('google-access-token')
+
+    expect(apiFetch).toHaveBeenCalledWith('/users/oauth/google/signup', {
+      method: 'POST',
+      auth: false,
+      body: { accessToken: 'google-access-token' },
+    })
   })
 })

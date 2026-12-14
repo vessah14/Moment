@@ -591,6 +591,7 @@ export default {
   "Google Sign-In se charge encore, réessayez dans un instant.": "Google Sign-In is still loading, try again in a moment.",
   "Connexion Google annulée ou refusée.": "Google sign-in was cancelled or refused.",
   "Connexion Google impossible.": "Google sign-in failed.",
+  "Aucun compte n'est associé à ce compte Google. Créez d'abord un compte.": "No account is associated with this Google account. Please sign up first.",
   "Le navigateur a bloqué la fenêtre Google : autorisez les pop-ups pour ce site.": "Your browser blocked the Google window: allow pop-ups for this site.",
   "Si un compte existe pour": "If an account exists for",
   ", un lien de réinitialisation vient de lui être envoyé.": ", a reset link has just been sent to it.",
