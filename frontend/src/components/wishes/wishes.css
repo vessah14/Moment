@@ -91,7 +91,10 @@
 /* Mise en page propre aux écrans */
 .lv-form{display:flex;flex-direction:column;gap:16px}
 .lv-hero{text-align:center}
-.lv-hero .lv-title{margin-top:8px}
+.lv-hero .lv-title{margin-top:8px;font-size:26px}
+.lv-hero .lv-script{font-size:38px}
+.lv-create-form .lv-seg button{font-size:clamp(16px,2.5vw,22px)}
+.lv-create-form .lv-send{font-size:clamp(20px,3.2vw,28px)}
 .lv-head h1{margin:0;min-width:0;overflow-wrap:anywhere}
 .lv-slug{cursor:text}
 .lv-slug small{flex:none;font-size:15px;color:#6A5A8A;font-weight:600}

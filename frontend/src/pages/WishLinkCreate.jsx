@@ -92,7 +92,7 @@ export default function WishLinkCreate() {
         <h1 className="lv-title">{isBusiness ? t('Recevez les vœux de vos clients, anonymes ou signés') : t('Reçois des vœux de tes proches, anonymes ou signés')}</h1>
       </div>
       {from && <p className="lv-note">{t("Tu viens d'envoyer un vœu à @{name}. À ton tour d'en recevoir 🎁", { name: from })}</p>}
-      <form onSubmit={handleSubmit} className="lv-form">
+      <form onSubmit={handleSubmit} className="lv-form lv-create-form">
         <div className="lv-seg" role="group" aria-label={t('Fête')}>
           <button type="button" aria-pressed={noel} onClick={() => change({ theme: 'noel' })}>🎄 {t('Noël')}</button>
           <button type="button" aria-pressed={!noel} onClick={() => change({ theme: 'nouvel_an' })}>🥂 {t('Nouvel An')}</button>
