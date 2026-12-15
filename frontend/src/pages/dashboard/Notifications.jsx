@@ -35,7 +35,16 @@ export default function Notifications() {
 function NotificationsContent() {
   const navigate = useNavigate()
   const {
-    items, unreadCount, error, loading, refresh, markRead, markAllRead, removeNotification,
+    items,
+    unreadCount,
+    error,
+    loading,
+    refresh,
+    markRead,
+    markAllRead,
+    removeNotification,
+    browserPermission,
+    requestBrowserPermission,
   } = useDashboardNotifications()
   const [actionError, setActionError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -109,7 +118,13 @@ function NotificationsContent() {
               {unreadCount} non lue(s) · Actualisation automatique toutes les 10 secondes
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            {browserPermission === 'default' && (
+              <Button type="button" variant="gradient" onClick={requestBrowserPermission}>
+                <Bell className="mr-2 h-4 w-4" aria-hidden="true" />
+                Activer sur cet appareil
+              </Button>
+            )}
             <Button type="button" variant="outline" onClick={handleRefresh}>Actualiser</Button>
             <Button type="button" variant="outline" onClick={handleMarkAllRead} disabled={!unreadCount || busy}>
               <CheckCheck className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -117,6 +132,12 @@ function NotificationsContent() {
             </Button>
           </div>
         </div>
+
+        {browserPermission === 'denied' && (
+          <p className="mt-4 rounded-xl border border-border-soft bg-surface-2 px-4 py-2.5 text-xs text-muted">
+            Les notifications du navigateur sont bloquées. Autorisez-les dans les réglages du site pour recevoir les alertes dans votre barre de notifications.
+          </p>
+        )}
 
         {(error || actionError) && (
           <p role="alert" className="mt-5 rounded-xl border border-danger/30 bg-danger/10 p-3 text-sm text-danger">
