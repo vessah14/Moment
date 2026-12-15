@@ -66,6 +66,15 @@ namespace backend_EventMoment.Controllers
             return Ok(result);
         }
 
+        [HttpPost("oauth/google/signup")]
+        [AllowAnonymous]
+        [EnableRateLimiting("login")]
+        public async Task<IActionResult> SignupWithGoogle([FromBody] GoogleAuthDto dto)
+        {
+            var result = await _service.SignupWithGoogleAsync(dto);
+            return Ok(result);
+        }
+
         [HttpPost("forgot-password")]
         [AllowAnonymous]
         [EnableRateLimiting("login")]

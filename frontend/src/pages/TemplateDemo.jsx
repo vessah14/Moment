@@ -248,7 +248,7 @@ function Demo({ theme }) {
           </div>
           <Link
             to={`/dashboard/evenements/nouveau?modele=${encodeURIComponent(template.name)}`}
-            className="rounded-full bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-4 py-1.5 font-semibold whitespace-nowrap text-white"
+            className="rounded-full bg-brand-gradient px-4 py-1.5 font-semibold whitespace-nowrap text-white"
           >
             Utiliser ce modèle
           </Link>

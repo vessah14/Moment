@@ -18,15 +18,15 @@ const FEATURES = [
 export default function AllIncluded() {
   return (
     <section id="fonctionnalites" className="relative scroll-mt-20" aria-labelledby="included-heading">
-      <div className="mx-auto max-w-7xl px-6 py-20">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:py-20">
         <SectionHeader id="included-heading" eyebrow={t("Tout est inclus")} title={t("Une seule page, tout votre événement")}>
           {t("Activez seulement les sections dont vous avez besoin.")}
         </SectionHeader>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(([Icon, title, text]) => (
-            <div key={title} className="rounded-[18px] border border-border-soft bg-surface p-5">
-              <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-brand-purple/20 text-brand-purple">
+            <div key={title} className="grid grid-cols-[auto_1fr] gap-x-4 rounded-[18px] border border-border-soft bg-surface p-4 sm:block sm:p-5">
+              <span className="row-span-2 grid h-10 w-10 place-items-center rounded-xl bg-brand-purple/20 sm:mb-3 text-brand-purple">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="font-bold text-ink">{title}</h3>

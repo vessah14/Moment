@@ -15,6 +15,8 @@ const PREMIUM_TEMPLATES = TEMPLATES.filter(tpl => tpl.theme)
 // Univers partagés avec l'accueil (data/templateUniverses.js).
 const TEMPLATE_CATEGORIES = TEMPLATE_UNIVERSES
 
+const PAGE_SIZE = 12
+
 export default function Templates () {
   useSeo(routeSeo('/modeles', siteUrl()))
   const [searchParams] = useSearchParams()
@@ -24,6 +26,16 @@ export default function Templates () {
   )
   const [category, setCategory] = useState(initialGroup?.id ?? 'Tous')
   const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(PAGE_SIZE)
+
+  const changeCategory = id => {
+    setCategory(id)
+    setLimit(PAGE_SIZE)
+  }
+  const changeQuery = text => {
+    setQuery(text)
+    setLimit(PAGE_SIZE)
+  }
 
   const filtered = useMemo(() => {
     return TEMPLATES.filter(tpl => {
@@ -35,11 +47,16 @@ export default function Templates () {
     })
   }, [category, query])
 
+  // Les premium d'abord, puis les autres : on en montre quelques-uns, la suite à la demande.
+  const premium = filtered.filter(tpl => tpl.theme).slice(0, limit)
+  const others = filtered.filter(tpl => !tpl.theme).slice(0, limit - premium.length)
+  const remaining = filtered.length - premium.length - others.length
+
   return (
     <div className='flex min-h-svh flex-col'>
       <Header />
 
-      <main className='mx-auto w-full max-w-7xl flex-1 px-6 py-12'>
+      <main className='touch-ui mx-auto w-full max-w-7xl flex-1 px-6 py-12'>
         <div className='flex flex-wrap items-start justify-between gap-6'>
           <div>
             <h1 className='text-3xl font-bold text-ink'>
@@ -55,7 +72,7 @@ export default function Templates () {
             <input
               type='search'
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={e => changeQuery(e.target.value)}
               aria-label={t("Rechercher un modèle par nom ou catégorie")}
               placeholder={t("Rechercher un modèle")}
               className='w-64 rounded-lg border border-border bg-surface py-2.5 pr-4 pl-10 text-sm text-ink placeholder:text-faint outline-none focus:border-brand-purple'
@@ -67,7 +84,7 @@ export default function Templates () {
           <button
             type='button'
             aria-pressed={category === 'Tous'}
-            onClick={() => setCategory('Tous')}
+            onClick={() => changeCategory('Tous')}
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               category === 'Tous'
                 ? 'bg-[linear-gradient(92deg,_var(--color-brand-indigo),_var(--color-brand-purple))] text-white'
@@ -84,7 +101,7 @@ export default function Templates () {
                 key={group.id}
                 type='button'
                 aria-pressed={isActive}
-                onClick={() => setCategory(isActive ? 'Tous' : group.id)}
+                onClick={() => changeCategory(isActive ? 'Tous' : group.id)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   isActive
                     ? 'bg-[linear-gradient(92deg,_var(--color-brand-indigo),_var(--color-brand-purple))] text-white'
@@ -97,17 +114,15 @@ export default function Templates () {
           })}
         </div>
 
-        {filtered.some(tpl => tpl.theme) && (
+        {premium.length > 0 && (
           <section className='mt-10'>
             <h2 className='text-xs font-semibold tracking-widest text-[color:var(--color-gold-text)] uppercase'>
               {t('Modèles premium ({n}) · ouverture animée, fond animé, musique', { n: PREMIUM_TEMPLATES.length })}
             </h2>
             <div className='mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
-              {filtered
-                .filter(tpl => tpl.theme)
-                .map(tpl => (
-                  <TemplateCard key={tpl.name} template={tpl} />
-                ))}
+              {premium.map(tpl => (
+                <TemplateCard key={tpl.name} template={tpl} />
+              ))}
             </div>
           </section>
         )}
@@ -119,23 +134,21 @@ export default function Templates () {
             <button
               type='button'
               onClick={() => {
-                setQuery('')
-                setCategory('Tous')
+                changeQuery('')
+                changeCategory('Tous')
               }}
               className='mt-5 min-h-11 rounded-full bg-brand-purple px-5 text-sm font-semibold text-white transition hover:bg-brand-indigo'
             >
               {t("Afficher tous les modèles")}
             </button>
           </div>
-        ) : (
+        ) : others.length > 0 && (
           <div className='mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
-            {filtered
-              .filter(tpl => !tpl.theme)
-              .map(tpl => (
-                <TemplateCard key={tpl.name} template={tpl} />
-              ))}
+            {others.map(tpl => (
+              <TemplateCard key={tpl.name} template={tpl} />
+            ))}
 
-            {category === 'Tous' && !query.trim() && (
+            {category === 'Tous' && !query.trim() && remaining === 0 && (
               <Link
                 to='/builder'
                 className='flex min-h-[28rem] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/40 text-center transition hover:border-faint'
@@ -150,6 +163,18 @@ export default function Templates () {
               </Link>
             )}
           </div>
+        )}
+
+        {remaining > 0 && (
+          <p className='mt-8 text-center'>
+            <button
+              type='button'
+              onClick={() => setLimit(limit + PAGE_SIZE)}
+              className='min-h-11 rounded-full border border-border px-6 text-sm font-semibold text-ink transition hover:border-brand-purple'
+            >
+              {t('Voir plus de modèles ({n})', { n: remaining })}
+            </button>
+          </p>
         )}
       </main>
 

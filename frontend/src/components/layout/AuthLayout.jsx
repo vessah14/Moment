@@ -6,7 +6,7 @@ import { useSeo } from '../../utils/seo'
 export default function AuthLayout({ children }) {
   useSeo({ title: 'Connexion', noindex: true })
   return (
-    <div className="relative flex min-h-svh flex-col overflow-hidden">
+    <div className="touch-ui relative flex min-h-svh flex-col overflow-hidden">
       <BrandBackdrop />
       <div className="relative px-6 pt-8">
         <Link to="/" className="inline-flex items-center">

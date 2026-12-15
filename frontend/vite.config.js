@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => {
     strictPort: true,
   },
   build: {
+    // iPhone 7 : bloqué sur iOS 15. La cible par défaut de Vite (Safari 16.4) écrit les
+    // media queries en « width<=520px », qu'il ignore.
+    target: ["chrome107", "edge107", "firefox104", "safari15.4"],
     rollupOptions: {
       output: {
         // Seuls React et le routeur, utilisés partout, ont leur propre fichier (cache long).

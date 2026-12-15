@@ -71,7 +71,10 @@ let lastPath = null
 export function trackPageView(pathname) {
   if (!loaded || pathname === lastPath) return
   lastPath = pathname
-  const page = { page_path: pathname, page_location: window.location.href }
+  // Le nom d'un proche (lien de vœux personnel) ne part pas chez Google.
+  const url = new URL(window.location.href)
+  url.searchParams.delete('pour')
+  const page = { page_path: pathname, page_location: url.href }
   if (GA_ID) gtag('event', 'page_view', page)
   if (GTM_ID) window.dataLayer.push({ event: 'page_view', ...page })
 }

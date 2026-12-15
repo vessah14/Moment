@@ -154,7 +154,7 @@ export default function SignupForm() {
               aria-label={
                 showPassword ? t("Masquer le mot de passe") : t("Afficher le mot de passe")
               }
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-faint hover:text-ink"
+              className="absolute top-1/2 right-0 grid h-11 w-11 -translate-y-1/2 place-items-center text-faint hover:text-ink"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -190,7 +190,7 @@ export default function SignupForm() {
                   ? t("Masquer le mot de passe")
                   : t("Afficher le mot de passe")
               }
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-faint hover:text-ink"
+              className="absolute top-1/2 right-0 grid h-11 w-11 -translate-y-1/2 place-items-center text-faint hover:text-ink"
             >
               {showConfirmPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -251,7 +251,7 @@ export default function SignupForm() {
             <span className="h-px flex-1 bg-border-soft" />
           </div>
           <div className="flex flex-col items-center gap-3">
-            <GoogleSignInButton onError={setError} />
+            <GoogleSignInButton onError={setError} mode="signup" />
             {/* La case ci-dessus ne s'applique qu'au formulaire : l'inscription Google vaut acceptation. */}
             <p className="text-center text-xs text-faint">
               {t('En continuant avec Google, vous acceptez les')}{' '}

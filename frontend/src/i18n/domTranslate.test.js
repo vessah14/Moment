@@ -29,6 +29,10 @@ describe('translateText', () => {
     expect(translateText('Imprimer les cartes')).toBe('Print cards')
   })
 
+  it('traduit un morceau capturé qui est lui-même une phrase à trous', () => {
+    expect(translateText('Bonjour 3 événements · illimité')).toBe('Hello 3 events · unlimited')
+  })
+
   it('laisse tel quel ce qui est inconnu ou sans lettres', () => {
     expect(translateText('Awa & Ibrahim')).toBeNull()
     expect(translateText('12 / 40')).toBeNull()

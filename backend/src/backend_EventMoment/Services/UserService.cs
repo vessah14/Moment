@@ -277,6 +277,16 @@ namespace backend_EventMoment.Services
 
         public async Task<LoginResponseDto> LoginWithGoogleAsync(GoogleAuthDto dto)
         {
+            return await AuthenticateGoogleAsync(dto, allowSignup: false);
+        }
+
+        public async Task<LoginResponseDto> SignupWithGoogleAsync(GoogleAuthDto dto)
+        {
+            return await AuthenticateGoogleAsync(dto, allowSignup: true);
+        }
+
+        private async Task<LoginResponseDto> AuthenticateGoogleAsync(GoogleAuthDto dto, bool allowSignup)
+        {
             // Jeton d'accès : bouton du site, qui ouvre lui-même la fenêtre Google.
             if (!string.IsNullOrWhiteSpace(dto.AccessToken))
             {
@@ -285,7 +295,7 @@ namespace backend_EventMoment.Services
                 var (subject, email, emailVerified, name) = await _googleAuthService.ValidateAccessTokenAsync(dto.AccessToken);
                 if (!emailVerified)
                     throw new InvalidOperationException("Adresse email Google non vérifiée.");
-                return BuildLoginResponse(await FindOrCreateExternalOrganizerAsync("google", subject, email, name));
+                return BuildLoginResponse(await FindOrCreateExternalOrganizerAsync("google", subject, email, name, allowSignup));
             }
             if (string.IsNullOrWhiteSpace(dto.IdToken))
                 throw new InvalidOperationException("Jeton Google manquant.");
@@ -312,7 +322,7 @@ namespace backend_EventMoment.Services
             if (!payload.EmailVerified)
                 throw new InvalidOperationException("Adresse email Google non vérifiée.");
 
-            var organizer = await FindOrCreateExternalOrganizerAsync("google", payload.Subject, payload.Email, payload.Name);
+            var organizer = await FindOrCreateExternalOrganizerAsync("google", payload.Subject, payload.Email, payload.Name, allowSignup);
             return BuildLoginResponse(organizer);
         }
 
@@ -335,7 +345,7 @@ namespace backend_EventMoment.Services
             if (string.IsNullOrWhiteSpace(email))
                 throw new InvalidOperationException("Facebook n'a fourni aucune adresse email. Autorisez le partage de votre email pour continuer.");
 
-            var organizer = await FindOrCreateExternalOrganizerAsync("facebook", subject, email, name);
+            var organizer = await FindOrCreateExternalOrganizerAsync("facebook", subject, email, name, allowSignup: true);
             return BuildLoginResponse(organizer);
         }
 
@@ -343,7 +353,7 @@ namespace backend_EventMoment.Services
         // nécessaires ici, à la fois sur organizers et sur external_logins — cf. LoginAsync qui
         // lit via app_admin (SELECT/UPDATE uniquement) et RegisterAsync qui écrit via app_signup.
         private async Task<Utilisateur> FindOrCreateExternalOrganizerAsync(
-            string provider, string providerUserId, string email, string? fullNameForNewAccount)
+            string provider, string providerUserId, string email, string? fullNameForNewAccount, bool allowSignup)
         {
             var externalLogin = await _signupContext.ExternalLogins
                 .FirstOrDefaultAsync(x => x.Provider == provider && x.ProviderUserId == providerUserId);
@@ -373,6 +383,9 @@ namespace backend_EventMoment.Services
                 }
                 else
                 {
+                    if (!allowSignup)
+                        throw new InvalidOperationException("Aucun compte n'est associé à ce compte Google. Créez d'abord un compte.");
+
                     organizer = new Utilisateur
                     {
                         Email = email,

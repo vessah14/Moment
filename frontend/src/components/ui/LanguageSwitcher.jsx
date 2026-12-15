@@ -61,7 +61,7 @@ export default function LanguageSwitcher({ className = '', floating = false, ali
         <ul
           role="listbox"
           aria-label={t('Langue du site')}
-          className={`absolute ${menuPosition} z-50 w-48 overflow-hidden rounded-xl border border-border-soft bg-surface py-1 shadow-xl`}
+          className={`pop-in absolute ${floating ? 'origin-bottom-right' : align === 'left' ? 'origin-top-left' : 'origin-top-right'} ${menuPosition} z-50 w-48 overflow-hidden rounded-xl border border-border-soft bg-surface py-1 shadow-xl`}
         >
           {LANGUAGES.map((lang) => (
             <li key={lang.code}>

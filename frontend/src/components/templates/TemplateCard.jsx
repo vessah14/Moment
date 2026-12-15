@@ -91,7 +91,7 @@ export default function TemplateCard({ template }) {
           )}
           <Link
             to={templateUseHref(template.name)}
-            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-3 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand-purple/10 px-3 text-sm font-semibold text-brand-purple transition hover:bg-brand-purple/20"
           >
             {t('Utiliser')}
             <ArrowRight className="h-4 w-4" />

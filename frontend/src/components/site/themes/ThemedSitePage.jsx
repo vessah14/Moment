@@ -274,6 +274,8 @@ function SectionHead({ eyebrow, title, ornament }) {
   )
 }
 
+const ARCH_SLIDE_MS = 5000
+
 // ---------- Arch Image Carousel ----------
 // Affiche les photos de la galerie en éventail arqué :
 // l'image centrale est grande et frontale ; les voisines sont réduites,
@@ -285,10 +287,10 @@ function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
   const autoRef = useRef(null)
   const touchRef = useRef({ startX: 0, startY: 0, moving: false })
 
-  // Auto-play : avance toutes les 2 secondes (pausé en mode éditeur)
+  // Auto-play (pausé en mode éditeur)
   useEffect(() => {
     if (editable || total <= 1) return
-    const id = setInterval(() => setActive((a) => (a + 1) % total), 2000)
+    const id = setInterval(() => setActive((a) => (a + 1) % total), ARCH_SLIDE_MS)
     autoRef.current = id
     return () => clearInterval(id)
   }, [total, editable])
@@ -299,7 +301,7 @@ function ArchCarousel({ items, editable, uploading, onOpen, onUpload }) {
     clearTimeout(autoRef.current)
     if (editable || total <= 1) return
     autoRef.current = setTimeout(() => {
-      autoRef.current = setInterval(() => setActive((a) => (a + 1) % total), 2000)
+      autoRef.current = setInterval(() => setActive((a) => (a + 1) % total), ARCH_SLIDE_MS)
     }, 4000)
   }
 

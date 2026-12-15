@@ -91,14 +91,14 @@ export default function Souvenirs() {
   return (
     <section id="souvenirs" className="relative overflow-hidden" aria-labelledby="souvenirs-heading">
       <BrandBackdrop side="left" />
-      <div className="relative mx-auto max-w-7xl px-6 py-20">
+      <div className="relative mx-auto max-w-7xl px-6 py-12 sm:py-20">
         <SectionHeader id="souvenirs-heading" eyebrow={t("Souvenirs · TBF Digital")} title={t("Et après la fête ? On imprime vos souvenirs.")}>
           {t("Plus besoin de chercher un imprimeur : photos sur bois ou plexiglas, tasses, cadre connecté et cartons d’invitation, commandés en un message et livrés à Douala.")}
         </SectionHeader>
 
-        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
+        <ul className="-mx-6 mt-8 flex snap-x [scrollbar-width:none] scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-4 lg:grid-cols-5">
           {PRODUCTS.map((product) => (
-            <li key={product.name} className="flex min-w-0 flex-col rounded-2xl border border-border-soft bg-surface p-3 sm:p-4">
+            <li key={product.name} className="flex w-[min(70vw,260px)] min-w-0 flex-none snap-start flex-col rounded-2xl sm:w-auto border border-border-soft bg-surface p-3 sm:p-4">
               <span className="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-xl bg-[#f4f1fa] p-2 sm:h-44">
                 <img src={product.image} alt={t('Exemple : {product}', { product: product.name.toLowerCase() })} loading="lazy" className="h-full w-full object-contain" />
               </span>
@@ -108,7 +108,7 @@ export default function Souvenirs() {
                 href={orderUrl(product.name)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 text-sm font-semibold text-brand-purple hover:underline"
+                className="mt-2 flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-purple hover:underline"
               >
                 {t('Commander sur')} <span className="whitespace-nowrap">WhatsApp →</span>
               </a>

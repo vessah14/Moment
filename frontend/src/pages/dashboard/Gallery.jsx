@@ -6,6 +6,7 @@ import { listEvents } from '../../api/events'
 import { eventShareUrl, mediaUrl } from '../../api/client'
 import { deleteGalleryPhoto, listGalleryPhotos, updateGalleryPhotoStatus, uploadGalleryPhoto } from '../../api/gallery'
 import { tbfDigitalOrderUrl } from '../../data/tbfDigital'
+import { isEnglish } from '../../i18n'
 import { SkeletonGrid } from '../../components/ui/Skeleton'
 
 export default function Gallery() {
@@ -190,10 +191,10 @@ export default function Gallery() {
               TBF DIGITAL imprime l’album de votre événement, ou un cadre NFC qui ouvre votre page d’un simple contact du téléphone.
             </p>
             <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold">
-              <a href={tbfDigitalOrderUrl('un album photo de mon événement', eventShareUrl(selectedEvent.slug))} target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline">
+              <a href={tbfDigitalOrderUrl(isEnglish ? 'a photo album of my event' : 'un album photo de mon événement', eventShareUrl(selectedEvent.slug))} target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline">
                 Commander l’album →
               </a>
-              <a href={tbfDigitalOrderUrl('un cadre NFC souvenir', eventShareUrl(selectedEvent.slug))} target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline">
+              <a href={tbfDigitalOrderUrl(isEnglish ? 'an NFC keepsake frame' : 'un cadre NFC souvenir', eventShareUrl(selectedEvent.slug))} target="_blank" rel="noopener noreferrer" className="text-brand-purple hover:underline">
                 Commander le cadre NFC →
               </a>
             </div>

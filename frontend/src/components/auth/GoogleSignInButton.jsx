@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { consumeReturnPath, requestedReturnPath } from '../../utils/returnPath'
 import { goHomeAfterLogin } from '../../utils/firstEvent'
-import { loginWithGoogle } from '../../api/auth'
+import { loginWithGoogle, signupWithGoogle } from '../../api/auth'
 import Button from '../ui/Button'
 import { t } from '../../i18n'
 
@@ -45,7 +45,7 @@ function GoogleLogo() {
 // l'adresse du compte du navigateur) et refuse les clics s'il est masqué. Le site affiche
 // donc son propre bouton, qui ouvre la fenêtre de connexion Google (choix du compte) ;
 // le jeton d'accès obtenu est vérifié par le serveur auprès de Google.
-export default function GoogleSignInButton({ onError }) {
+export default function GoogleSignInButton({ onError, mode = 'login' }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [busy, setBusy] = useState(false)
@@ -76,7 +76,7 @@ export default function GoogleSignInButton({ onError }) {
           return
         }
         try {
-          await loginWithGoogle(response.access_token)
+          await (mode === 'signup' ? signupWithGoogle : loginWithGoogle)(response.access_token)
           const target = requestedReturnPath(location)
           const storedReturnPath = consumeReturnPath()
           if (target ?? storedReturnPath) navigate(target ?? storedReturnPath, { replace: true })

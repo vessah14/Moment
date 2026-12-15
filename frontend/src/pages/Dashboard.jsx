@@ -92,7 +92,7 @@ export default function Dashboard() {
   }, [activeEvents, guestStatsByEvent, categoryLabel])
 
   const STATS = [
-    { label: 'Événements', value: String(activeEvents.length), hint: `${publishedCount} publiés · ${draftCount} brouillon(s)` },
+    { label: 'Événements', value: String(activeEvents.length), hint: `${publishedCount} en ligne · ${draftCount} en brouillon` },
     { label: 'Invités', value: String(totalGuests) },
     {
       label: 'Confirmés',
@@ -154,9 +154,9 @@ export default function Dashboard() {
             {firstName ? `Bonjour ${firstName}` : 'Bonjour'}
           </h1>
           <p className="mt-1.5 text-muted">
-            {activeEvents.length} événement(s) actif(s)
+            {activeEvents.length} {activeEvents.length > 1 ? 'événements actifs' : 'événement actif'}
             {nextEvent && daysUntilNext != null
-              ? ` · le prochain dans ${daysUntilNext} jour(s)`
+              ? ` · le prochain dans ${daysUntilNext} ${daysUntilNext > 1 ? 'jours' : 'jour'}`
               : ''}
           </p>
         </div>

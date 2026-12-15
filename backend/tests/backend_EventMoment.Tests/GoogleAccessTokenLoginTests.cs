@@ -52,7 +52,7 @@ public class GoogleAccessTokenLoginTests
         var google = new FakeGoogleAuthService { Result = ("g-1", "awa@gmail.com", true, "Awa Diop") };
         var (service, admin, signup) = Create(google);
 
-        var result = await service.LoginWithGoogleAsync(new GoogleAuthDto { AccessToken = "token" });
+        var result = await service.SignupWithGoogleAsync(new GoogleAuthDto { AccessToken = "token" });
 
         Assert.False(string.IsNullOrWhiteSpace(result.Token));
         var account = Assert.Single(signup.Organizers);
@@ -63,6 +63,20 @@ public class GoogleAccessTokenLoginTests
         // Deuxième connexion : même compte, pas de doublon.
         await service.LoginWithGoogleAsync(new GoogleAuthDto { AccessToken = "token" });
         Assert.Single(signup.Organizers);
+    }
+
+    [Fact]
+    public async Task LoginWithGoogle_DoesNotCreateAnUnregisteredAccount()
+    {
+        var google = new FakeGoogleAuthService { Result = ("g-new", "new@gmail.com", true, "New User") };
+        var (service, _, signup) = Create(google);
+
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.LoginWithGoogleAsync(new GoogleAuthDto { AccessToken = "token" }));
+
+        Assert.Equal("Aucun compte n'est associé à ce compte Google. Créez d'abord un compte.", error.Message);
+        Assert.Empty(signup.Organizers);
+        Assert.Empty(signup.ExternalLogins);
     }
 
     [Fact]

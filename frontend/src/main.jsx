@@ -9,11 +9,14 @@ import { EN, isEnglish } from './i18n'
 import { setDictionary } from './i18n/domTranslate.js'
 import { startWebVitals } from './utils/webVitals.js'
 import { initTagManager } from './utils/tagManager.js'
+import { keepTabInModals } from './utils/modalFocus.js'
 
 // Vitesse réelle des visiteurs (Core Web Vitals), envoyée au backend.
 startWebVitals()
 // Google Tag Manager : seulement après accord pour les cookies optionnels.
 initTagManager()
+// Clavier : Tab reste dans la fenêtre ouverte.
+keepTabInModals()
 
 function start() {
   initTranslation()

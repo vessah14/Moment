@@ -31,10 +31,32 @@
       "dest": "https://api.tbfmoment.com/share/e/$1"
     },
     {
+      "src": "/v/([A-Za-z0-9._-]+)/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Pinterest|Snapchat).*"
+        }
+      ],
+      "dest": "https://api.tbfmoment.com/share/v/$1"
+    },
+    {
+      "src": "/voeux/([a-z0-9-]+)/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Pinterest|Snapchat).*"
+        }
+      ],
+      "dest": "https://api.tbfmoment.com/share/voeux/$1"
+    },
+    {
       "handle": "filesystem"
     },
     {
-      "src": "/(?:e|modeles|builder|cadeaux|invitation)/[^/]+/?",
+      "src": "/(?:e|modeles|builder|cadeaux|invitation|voeux|v)/[^/]+/?",
       "dest": "/index.html"
     },
     {
@@ -42,7 +64,7 @@
       "dest": "/index.html"
     },
     {
-      "src": "/dashboard(?:/.*)?",
+      "src": "/(?:dashboard|mes-voeux)(?:/.*)?",
       "dest": "/index.html"
     },
     {

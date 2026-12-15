@@ -21,7 +21,8 @@ export function saveCookieConsent (choice) {
   }
 }
 
-export default function CookieConsent () {
+// Choix du visiteur ('accepted', 'refused') ou null tant que le bandeau est affiché.
+export function useCookieConsent () {
   const [choice, setChoice] = useState(readCookieConsent)
 
   useEffect(() => {
@@ -30,13 +31,19 @@ export default function CookieConsent () {
     return () => window.removeEventListener(CONSENT_EVENT, syncChoice)
   }, [])
 
+  return choice
+}
+
+export default function CookieConsent () {
+  const choice = useCookieConsent()
+
   if (choice) return null
 
   return (
     <aside
       translate='no'
       aria-label={t("Préférences de cookies")}
-      className='fixed inset-x-3 bottom-3 z-50 mx-auto max-w-5xl rounded-xl border border-border bg-surface px-4 py-3 shadow-2xl sm:inset-x-6 sm:px-5'
+      className='fixed inset-x-3 bottom-[calc(0.75rem+var(--site-bottom-bar,0px))] z-50 mx-auto max-w-5xl rounded-xl border border-border bg-surface px-4 py-3 shadow-2xl sm:inset-x-6 sm:px-5'
     >
       <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6'>
         <div className='max-w-3xl'>

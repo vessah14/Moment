@@ -11,7 +11,7 @@ public class UploadStorageTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "tbf-upload-tests-" + Guid.NewGuid());
 
-    private sealed class FakeEnv : IWebHostEnvironment
+    internal sealed class FakeEnv : IWebHostEnvironment
     {
         public string WebRootPath { get; set; } = string.Empty;
         public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();

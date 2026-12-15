@@ -85,7 +85,7 @@ export default function ResetPassword() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? t("Masquer le mot de passe") : t("Afficher le mot de passe")}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-faint hover:text-ink"
+                  className="absolute top-1/2 right-0 grid h-11 w-11 -translate-y-1/2 place-items-center text-faint hover:text-ink"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

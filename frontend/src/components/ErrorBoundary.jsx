@@ -18,7 +18,7 @@ function ErrorScreen({ details }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-full bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-6 py-3 text-sm font-semibold text-white shadow-lg"
+          className="rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-white shadow-lg"
         >
           Recharger la page
         </button>

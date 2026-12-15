@@ -32,7 +32,7 @@ export default function BuilderCanvas({
   return (
     <div className="min-h-0 flex-1 overflow-y-auto bg-surface px-3 py-4 sm:px-8 sm:py-6">
       <p className="truncate text-center font-mono text-xs text-faint">
-        tbfmoment.com/{slug}
+        tbfmoment.com/e/{slug}
       </p>
 
       {/* translate="no" : l'aperçu de la page invité reste dans la langue des invités. */}

@@ -47,6 +47,13 @@ namespace backend_EventMoment.Data
         // Livre d'or
         public DbSet<GuestBookEntry> GuestBookEntries { get; set; }
 
+        // Lien de vœux
+        public DbSet<WishPage> WishPages { get; set; }
+        public DbSet<Wish> Wishes { get; set; }
+        public DbSet<WishBlock> WishBlocks { get; set; }
+        public DbSet<WishPageReport> WishPageReports { get; set; }
+        public DbSet<WishPrintOrder> WishPrintOrders { get; set; }
+
         // Plan de table
         public DbSet<EventTable> EventTables { get; set; }
         public DbSet<SeatingAssignment> SeatingAssignments { get; set; }
@@ -542,6 +549,17 @@ namespace backend_EventMoment.Data
                 .WithMany()
                 .HasForeignKey(n => n.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // -----------------------------------------------------------
+            // Lien de vœux
+            // -----------------------------------------------------------
+            modelBuilder.Entity<WishPage>().HasQueryFilter(p => p.OrganizerId == CurrentOrganizerId);
+            modelBuilder.Entity<WishPage>().HasIndex(p => p.Slug).IsUnique();
+            modelBuilder.Entity<Wish>().HasQueryFilter(w => w.OrganizerId == CurrentOrganizerId);
+            modelBuilder.Entity<WishBlock>().HasKey(b => new { b.OrganizerId, b.DeviceHash });
+            modelBuilder.Entity<WishBlock>().HasQueryFilter(b => b.OrganizerId == CurrentOrganizerId);
+            modelBuilder.Entity<WishPageReport>().HasKey(r => new { r.OrganizerId, r.ReporterHash });
+            modelBuilder.Entity<WishPrintOrder>().HasQueryFilter(o => o.OrganizerId == CurrentOrganizerId);
         }
     }
 }

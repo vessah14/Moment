@@ -42,3 +42,7 @@ Thumbs.db
 
 # Archives de test locales (jamais versionnées)
 *.zip
+
+# Guide Apple (textes d'Apple) : seulement en local, jamais sur GitHub.
+.claude/skills/apple-design/
+skills-lock.json

@@ -30,7 +30,7 @@ export default function Dialog({ open, title, onClose, children, footer, size = 
   if (!open) return null
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fade-in touch-ui fixed inset-0 z-[100] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -39,13 +39,13 @@ export default function Dialog({ open, title, onClose, children, footer, size = 
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`max-h-[92svh] w-full ${size} overflow-y-auto rounded-t-2xl border border-border-soft bg-bg p-6 shadow-2xl outline-none sm:rounded-2xl`}
+        className={`dialog-in max-h-[92svh] w-full ${size} overflow-y-auto rounded-t-2xl border border-border-soft bg-bg p-6 shadow-2xl outline-none sm:rounded-2xl`}
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-lg font-bold text-ink">
             {title}
           </h2>
-          <button type="button" data-close onClick={onClose} aria-label="Fermer" className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+          <button type="button" data-close onClick={onClose} aria-label="Fermer" className="grid place-items-center rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>

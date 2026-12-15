@@ -12,9 +12,8 @@ export async function login({ email, password, remember = true }) {
   return result
 }
 
-// Jeton d'accès Google (fenêtre OAuth ouverte par le bouton du site).
-export async function loginWithGoogle(accessToken) {
-  const result = await apiFetch('/users/oauth/google', {
+async function authenticateWithGoogle(accessToken, endpoint) {
+  const result = await apiFetch(endpoint, {
     method: 'POST',
     auth: false,
     body: { accessToken },
@@ -22,6 +21,15 @@ export async function loginWithGoogle(accessToken) {
   setToken(result.token, { persist: true })
   setCurrentUser(result.utilisateur)
   return result
+}
+
+// Une connexion ne crée jamais de compte ; l'inscription Google a sa route dédiée.
+export function loginWithGoogle(accessToken) {
+  return authenticateWithGoogle(accessToken, '/users/oauth/google')
+}
+
+export function signupWithGoogle(accessToken) {
+  return authenticateWithGoogle(accessToken, '/users/oauth/google/signup')
 }
 
 export async function register({ fullName, email, phone, password, confirmPassword }) {

@@ -100,6 +100,14 @@ export const STATIC_ROUTES = [
     jsonLd: (site) => [organizationLd(site), websiteLd(site), faqLd()],
   },
   {
+    path: '/voeux',
+    priority: '0.8',
+    changefreq: 'monthly',
+    title: 'Crée ton lien de vœux de Noël et du Nouvel An',
+    description:
+      "Crée ton lien gratuit, mets-le en statut WhatsApp et reçois les vœux de tes proches, anonymes ou signés. Ils t'écrivent sans compte, en 10 secondes.",
+  },
+  {
     path: '/modeles',
     priority: '0.9',
     changefreq: 'weekly',

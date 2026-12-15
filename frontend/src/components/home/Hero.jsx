@@ -85,7 +85,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pt-14 pb-8 text-center lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:text-left">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface/70 py-1.5 pr-3 pl-1.5 text-[0.82rem] text-muted">
-            <b className="rounded-full bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-2 py-0.5 text-[0.7rem] font-bold text-white">
+            <b className="rounded-full bg-brand-gradient px-2 py-0.5 text-[0.7rem] font-bold text-white">
               {t("Nouveau")}
             </b>
             {t('Mariages, dots, écoles, concerts : {n} modèles premium', { n: PREMIUM_COUNT })}
@@ -93,7 +93,7 @@ export default function Hero() {
 
           <h1 className="mt-5 text-[clamp(2.5rem,6.4vw,4.6rem)] leading-[1.02] font-extrabold tracking-[-0.045em] text-ink">
             {t('Vos moments importants méritent')}{' '}
-            <span className="bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] bg-clip-text text-transparent">
+            <span className="bg-[linear-gradient(100deg,#E8551A_0%,#E2337E_50%,#6C4BF4_100%)] bg-clip-text text-transparent">
               {t("mieux qu'un flyer.")}
             </span>
           </h1>

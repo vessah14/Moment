@@ -12,7 +12,7 @@ export default function Faq() {
   return (
     <section className="relative overflow-hidden">
       <BrandBackdrop side="left" />
-      <div className="relative mx-auto max-w-2xl px-6 py-20 text-center">
+      <div className="relative mx-auto max-w-2xl px-6 py-12 sm:py-20 text-center">
         <SectionHeader eyebrow="Questions" title={t("Questions fréquentes")}>
           {t("Tout ce que vous devez savoir pour démarrer sereinement sur notre plateforme.")}
         </SectionHeader>

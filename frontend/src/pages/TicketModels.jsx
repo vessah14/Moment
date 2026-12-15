@@ -69,7 +69,7 @@ export default function TicketModels() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-6xl px-6 pt-12 pb-20">
+      <main className="touch-ui mx-auto max-w-6xl px-6 pt-12 pb-20">
         <section className="mx-auto max-w-3xl text-center">
           <span className="text-xs font-semibold tracking-widest text-brand-purple uppercase">{t("Billets")}</span>
           <h1 className="mt-3 text-[clamp(2rem,5vw,3.2rem)] leading-[1.06] font-bold tracking-tight text-ink">
@@ -127,7 +127,7 @@ export default function TicketModels() {
         ))}
 
         <p className="mt-12 text-center">
-          <Link to="/inscription" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[linear-gradient(100deg,#FF7A3D_0%,#E2337E_50%,#6C4BF4_100%)] px-6 text-sm font-semibold text-white">
+          <Link to="/inscription" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-gradient px-6 text-sm font-semibold text-white">
             {t('Créer mon événement')} <ArrowRight className="h-4 w-4" />
           </Link>
         </p>
