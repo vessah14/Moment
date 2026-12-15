@@ -22,10 +22,10 @@ describe('browserNotifications', () => {
     delete globalThis.Notification
     expect(getBrowserNotificationPermission()).toBe('unsupported')
     await expect(requestBrowserNotificationPermission()).resolves.toBe('unsupported')
-    expect(showBrowserNotification({ title: 'Vœu' })).toBeNull()
+    await expect(showBrowserNotification({ title: 'Vœu' })).resolves.toBeNull()
   })
 
-  it('creates an OS notification when permission is granted and navigates on click', () => {
+  it('creates an OS notification when permission is granted and navigates on click', async () => {
     const instance = { close: vi.fn(), onclick: null }
     const NotificationMock = vi.fn(function () {
       return instance
@@ -35,8 +35,8 @@ describe('browserNotifications', () => {
     globalThis.Notification = NotificationMock
 
     const onNavigate = vi.fn()
-    const created = showBrowserNotification({
-      title: 'Nouveau message dans le livre d\'or',
+    const created = await showBrowserNotification({
+      title: "Nouveau message dans le livre d'or",
       body: 'Alice a laissé un vœu.',
       link: '/dashboard/livre-dor',
       tag: 'n-1',

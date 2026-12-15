@@ -7,6 +7,7 @@ import {
   markNotificationRead,
 } from '../../api/notifications'
 import {
+  ensureNotificationServiceWorker,
   getBrowserNotificationPermission,
   requestBrowserNotificationPermission,
   showBrowserNotification,
@@ -72,13 +73,16 @@ export default function DashboardNotificationsProvider({ children }) {
       }
     }
 
+    if (browserPermission === 'granted') {
+      ensureNotificationServiceWorker()
+    }
     load()
     const timer = window.setInterval(load, REFRESH_INTERVAL_MS)
     return () => {
       active = false
       window.clearInterval(timer)
     }
-  }, [applyFeed, toast])
+  }, [applyFeed, browserPermission, toast])
 
   const markRead = useCallback(async (id) => {
     await markNotificationRead(id)
@@ -124,6 +128,8 @@ export default function DashboardNotificationsProvider({ children }) {
       })
     } else if (result === 'denied') {
       toast('Notifications bloquées dans les réglages du navigateur.', { variant: 'error' })
+    } else if (result === 'unsupported') {
+      toast('Les notifications navigateur nécessitent HTTPS (ou localhost) et un navigateur compatible.', { variant: 'error' })
     }
     return result
   }, [toast])
