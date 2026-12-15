@@ -541,6 +541,7 @@ export default {
   "préparation…": "preparing…",
   "PDF pour impression": "PDF for printing",
   "Compétition · Finale": "Competition · Final",
+  "Rose": "Pink",
   "Rose poudré": "Powder pink",
   "Ocre et or": "Ochre and gold",
   "Scène": "Stage",

@@ -69,6 +69,7 @@ export const BUSINESS_WISH_IDEAS = {
 export const BRAND_COLORS = [
   ['#0E7C66', 'Vert'],
   ['#C8102E', 'Rouge'],
+  ['#E2397E', 'Rose'],
   ['#1F4FD1', 'Bleu'],
   ['#B85F00', 'Orange'],
   ['#111111', 'Noir'],

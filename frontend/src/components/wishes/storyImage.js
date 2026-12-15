@@ -12,7 +12,7 @@ const CARD = '#FFF8EC'
 const INK = '#2A1B4A'
 
 const COLORS = {
-  noel: { top: '#7A1630', bottom: '#1A0B2A', accent: '#D7263D' },
+  noel: { top: '#7A1630', bottom: '#1A0B2A', accent: '#E2397E' },
   nouvel_an: { top: '#3B2A90', bottom: '#0F0B2E', accent: '#E2397E' },
 }
 
@@ -154,7 +154,7 @@ async function start(theme, color) {
   const ctx = canvas.getContext('2d')
   background(ctx, theme, color)
   ctx.textAlign = 'center'
-  return { canvas, ctx, accent: COLORS[theme].accent, noel: theme === 'noel', year: wishYear() }
+  return { canvas, ctx, accent: color ?? COLORS[theme].accent, noel: theme === 'noel', year: wishYear() }
 }
 
 // Titre de la carte : page d'envoi et image à partager.
