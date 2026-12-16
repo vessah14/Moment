@@ -29,7 +29,14 @@ function initials(fullName) {
 export default function DashboardTopbar() {
   const navigate = useNavigate()
   const toast = useToast()
-  const { items: notifications, unreadCount, error: notificationError, markRead } = useDashboardNotifications()
+  const {
+    items: notifications,
+    unreadCount,
+    error: notificationError,
+    markRead,
+    browserPermission,
+    requestBrowserPermission,
+  } = useDashboardNotifications()
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -134,6 +141,15 @@ export default function DashboardTopbar() {
                   <p className="text-xs font-semibold tracking-wider text-faint uppercase">Notifications</p>
                   {unreadCount > 0 && <span className="text-[11px] text-brand-purple">{unreadCount} {unreadCount > 1 ? 'non lues' : 'non lue'}</span>}
                 </div>
+                {browserPermission === 'default' && (
+                  <button
+                    type="button"
+                    onClick={requestBrowserPermission}
+                    className="mb-2 w-full rounded-lg border border-brand-purple/30 bg-brand-purple/10 px-2.5 py-2 text-left text-xs font-medium text-brand-purple transition hover:bg-brand-purple/15"
+                  >
+                    Activer les notifications sur cet appareil
+                  </button>
+                )}
                 {notificationError && (
                   <p className="px-2 py-2 text-xs text-danger">{notificationError}</p>
                 )}

@@ -1,19 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   deleteNotification,
   getNotifications,
   markAllNotificationsRead,
   markNotificationRead,
 } from '../../api/notifications'
+import {
+  ensureNotificationServiceWorker,
+  getBrowserNotificationPermission,
+  requestBrowserNotificationPermission,
+  showBrowserNotification,
+} from '../../utils/browserNotifications'
 import { useToast } from '../../utils/useToast'
 import { DashboardNotificationsContext } from './DashboardNotificationsContext'
 const REFRESH_INTERVAL_MS = 10000
 
 export default function DashboardNotificationsProvider({ children }) {
   const toast = useToast()
+  const navigate = useNavigate()
   const [feed, setFeed] = useState({ items: [], unreadCount: 0 })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [browserPermission, setBrowserPermission] = useState(getBrowserNotificationPermission)
   const initialized = useRef(false)
   const seenIds = useRef(new Set())
 
@@ -23,6 +32,13 @@ export default function DashboardNotificationsProvider({ children }) {
       const fresh = items.filter((item) => !seenIds.current.has(item.id))
       for (const item of fresh.slice(0, 3)) {
         toast(`${item.title} — ${item.message}`, { variant: 'info', duration: 2000 })
+        showBrowserNotification({
+          title: item.title,
+          body: item.eventName ? `${item.eventName} · ${item.message}` : item.message,
+          link: item.link,
+          tag: item.id,
+          onNavigate: navigate,
+        })
       }
       if (fresh.length > 3) {
         toast(`${fresh.length - 3} autres nouvelles notifications`, { variant: 'info', duration: 2000 })
@@ -33,7 +49,7 @@ export default function DashboardNotificationsProvider({ children }) {
     setFeed({ items, unreadCount: nextFeed?.unreadCount ?? 0 })
     setError('')
     setLoading(false)
-  }, [toast])
+  }, [navigate, toast])
 
   const refresh = useCallback(async () => {
     const nextFeed = await getNotifications()
@@ -57,13 +73,16 @@ export default function DashboardNotificationsProvider({ children }) {
       }
     }
 
+    if (browserPermission === 'granted') {
+      ensureNotificationServiceWorker()
+    }
     load()
     const timer = window.setInterval(load, REFRESH_INTERVAL_MS)
     return () => {
       active = false
       window.clearInterval(timer)
     }
-  }, [applyFeed, toast])
+  }, [applyFeed, browserPermission, toast])
 
   const markRead = useCallback(async (id) => {
     await markNotificationRead(id)
@@ -97,9 +116,35 @@ export default function DashboardNotificationsProvider({ children }) {
     }))
   }, [])
 
+  const requestBrowserPermission = useCallback(async () => {
+    const result = await requestBrowserNotificationPermission()
+    setBrowserPermission(result)
+    if (result === 'granted') {
+      toast('Notifications sur cet appareil activées.', { variant: 'success' })
+      showBrowserNotification({
+        title: 'Notifications activées',
+        body: 'Vous recevrez vos nouveaux vœux et alertes directement ici.',
+        tag: 'tbf-notif-enabled',
+      })
+    } else if (result === 'denied') {
+      toast('Notifications bloquées dans les réglages du navigateur.', { variant: 'error' })
+    } else if (result === 'unsupported') {
+      toast('Les notifications navigateur nécessitent HTTPS (ou localhost) et un navigateur compatible.', { variant: 'error' })
+    }
+    return result
+  }, [toast])
+
   return (
     <DashboardNotificationsContext.Provider value={{
-      ...feed, error, loading, refresh, markRead, markAllRead, removeNotification,
+      ...feed,
+      error,
+      loading,
+      refresh,
+      markRead,
+      markAllRead,
+      removeNotification,
+      browserPermission,
+      requestBrowserPermission,
     }}>
       {children}
     </DashboardNotificationsContext.Provider>

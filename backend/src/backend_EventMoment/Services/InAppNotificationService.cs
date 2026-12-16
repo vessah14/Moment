@@ -45,17 +45,60 @@ namespace backend_EventMoment.Services
                 })
                 .ToListAsync();
 
-            return new NotificationFeedDto { Items = items, UnreadCount = unreadCount };
+            // Inclut aussi les vœux de Noël / Nouvel An reçus sur /v/{slug}.
+            var unreadWishesCount = await _context.Wishes
+                .AsNoTracking()
+                .CountAsync(w => w.OrganizerId == organizerId && !w.IsRead);
+            var recentWishes = await _context.Wishes
+                .AsNoTracking()
+                .Where(w => w.OrganizerId == organizerId && (!w.IsRead || w.CreatedAt >= DateTimeOffset.UtcNow.AddDays(-7)))
+                .OrderByDescending(w => w.CreatedAt)
+                .Take(20)
+                .Select(w => new OrganizerNotificationDto
+                {
+                    Id = w.Id,
+                    EventId = Guid.Empty,
+                    EventName = "Mes vœux",
+                    Type = "wish",
+                    Title = "Nouveau vœu reçu",
+                    Message = string.IsNullOrWhiteSpace(w.AuthorName)
+                        ? "Quelqu'un vous a envoyé un vœu."
+                        : $"{w.AuthorName} vous a envoyé un vœu.",
+                    Link = "/mes-voeux",
+                    CreatedAt = w.CreatedAt,
+                    ReadAt = w.IsRead ? w.CreatedAt : null,
+                })
+                .ToListAsync();
+
+            var merged = items
+                .Concat(recentWishes)
+                .OrderByDescending(n => n.CreatedAt)
+                .Take(100)
+                .ToList();
+
+            return new NotificationFeedDto { Items = merged, UnreadCount = unreadCount + unreadWishesCount };
         }
 
         public async Task<bool> MarkReadAsync(Guid id, Guid organizerId)
         {
             var notification = await _context.OrganizerNotifications
                 .FirstOrDefaultAsync(n => n.Id == id && n.OrganizerId == organizerId);
-            if (notification == null) return false;
-            if (notification.ReadAt == null)
+            if (notification != null)
             {
-                notification.ReadAt = DateTimeOffset.UtcNow;
+                if (notification.ReadAt == null)
+                {
+                    notification.ReadAt = DateTimeOffset.UtcNow;
+                    await _context.SaveChangesAsync();
+                }
+                return true;
+            }
+
+            var wish = await _context.Wishes
+                .FirstOrDefaultAsync(w => w.Id == id && w.OrganizerId == organizerId);
+            if (wish == null) return false;
+            if (!wish.IsRead)
+            {
+                wish.IsRead = true;
                 await _context.SaveChangesAsync();
             }
             return true;
@@ -79,9 +122,17 @@ namespace backend_EventMoment.Services
             var readAt = DateTimeOffset.UtcNow;
             foreach (var notification in unread)
                 notification.ReadAt = readAt;
-            if (unread.Count > 0)
+
+            var unreadWishes = await _context.Wishes
+                .Where(w => w.OrganizerId == organizerId && !w.IsRead)
+                .ToListAsync();
+            foreach (var wish in unreadWishes)
+                wish.IsRead = true;
+
+            var total = unread.Count + unreadWishes.Count;
+            if (total > 0)
                 await _context.SaveChangesAsync();
-            return unread.Count;
+            return total;
         }
 
         public Task NotifyGuestbookAsync(Guid eventId, string authorName) =>
