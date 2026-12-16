@@ -1,5 +1,5 @@
 // Ciel animé des pages de vœux : neige (Noël) ou confettis et feux d'artifice (Nouvel An).
-const COLORS = ['#F5C451', '#E2397E', '#6C4BF4', '#FF7A3D', '#FFFFFF', '#3DD68C']
+const COLORS = ['#F5C451', '#60A5FA', '#2563EB', '#93C5FD', '#FFFFFF', '#34D399']
 
 const reducedMotion = () =>
   matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.reducedMotion === 'true'

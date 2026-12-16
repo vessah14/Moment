@@ -59,7 +59,7 @@ function MidnightOverlay({ sky, midnight }) {
 }
 
 const BULBS = ['#D7263D', '#F5C451', '#1E8E5A', '#6C4BF4', '#FF7A3D', '#4FC3F7']
-const STREAMERS = ['#F5C451', '#E2397E', '#6C4BF4', '#FF7A3D', '#FFF8EC']
+const STREAMERS = ['#F5C451', '#60A5FA', '#2563EB', '#93C5FD', '#FFF8EC']
 
 // Guirlande lumineuse (Noël) ou serpentins et fanions (Nouvel An), à la largeur de l'écran.
 function TopDeco({ theme }) {
@@ -105,7 +105,7 @@ function TopDeco({ theme }) {
               />
             ))}
             {steps(0, 70).map((x, i) => (
-              <path key={x} d={`M${x} 2 l18 0 l-9 16z`} fill={i % 2 ? '#E2397E' : '#F5C451'} />
+              <path key={x} d={`M${x} 2 l18 0 l-9 16z`} fill={i % 2 ? '#60A5FA' : '#F5C451'} />
             ))}
           </>
         )}

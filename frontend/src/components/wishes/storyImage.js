@@ -12,8 +12,8 @@ const CARD = '#FFF8EC'
 const INK = '#2A1B4A'
 
 const COLORS = {
-  noel: { top: '#7A1630', bottom: '#1A0B2A', accent: '#E2397E' },
-  nouvel_an: { top: '#3B2A90', bottom: '#0F0B2E', accent: '#E2397E' },
+  noel: { top: '#BE185D', bottom: '#240719', accent: '#E2397E' },
+  nouvel_an: { top: '#1D4ED8', bottom: '#0B1020', accent: '#3B82F6' },
 }
 
 // Tirage répétable : le même fond à chaque image.
@@ -57,7 +57,9 @@ function background(ctx, theme, color) {
     ctx.shadowBlur = 0
     return
   }
-  const confetti = [GOLD, '#E2397E', '#6C4BF4', '#FF7A3D', '#FFFFFF', '#3DD68C']
+  const confetti = theme === 'noel'
+    ? ['#F9A8D4', GOLD, '#FFFFFF', '#E2397E', '#FB7185', '#FFFFFF']
+    : ['#93C5FD', GOLD, '#FFFFFF', '#2563EB', '#60A5FA', '#34D399']
   for (let i = 0; i < 120; i++) {
     ctx.save()
     ctx.globalAlpha = 0.8
@@ -69,7 +71,10 @@ function background(ctx, theme, color) {
   }
   ctx.lineWidth = 5
   ctx.globalAlpha = 0.85
-  for (const [cx, cy, color] of [[220, 200, GOLD], [860, 180, '#E2397E'], [960, 1440, '#6C4BF4'], [130, 1440, '#FF7A3D']]) {
+  const fireworks = theme === 'noel'
+    ? [[220, 200, GOLD], [860, 180, '#E2397E'], [960, 1440, '#FB7185'], [130, 1440, '#F9A8D4']]
+    : [[220, 200, GOLD], [860, 180, '#60A5FA'], [960, 1440, '#2563EB'], [130, 1440, '#93C5FD']]
+  for (const [cx, cy, color] of fireworks) {
     ctx.strokeStyle = color
     for (let k = 0; k < 18; k++) {
       const a = (Math.PI * 2 * k) / 18

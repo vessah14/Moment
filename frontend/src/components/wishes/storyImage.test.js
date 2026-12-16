@@ -3,9 +3,14 @@ import { wishImage } from './storyImage'
 
 function createCanvas() {
   const fills = []
+  const gradients = []
   const ctx = {
     fillStyle: '',
-    createLinearGradient: () => ({ addColorStop: vi.fn() }),
+    createLinearGradient: () => {
+      const stops = []
+      gradients.push(stops)
+      return { addColorStop: (...stop) => stops.push(stop) }
+    },
     fillRect(...args) {
       fills.push({ args, fillStyle: this.fillStyle })
     },
@@ -27,34 +32,47 @@ function createCanvas() {
     rotate: vi.fn(),
   }
   const canvas = { getContext: () => ctx }
-  return { canvas, fills }
+  return { canvas, fills, gradients }
 }
 
-async function renderChristmasWish(color) {
-  const { canvas, fills } = createCanvas()
+async function renderWish(theme, color) {
+  const { canvas, fills, gradients } = createCanvas()
   vi.stubGlobal('document', {
     fonts: { load: vi.fn().mockResolvedValue([]) },
     createElement: () => canvas,
   })
 
   await wishImage({
-    theme: 'noel',
+    theme,
     color,
     link: 'tbfmoment.com/v/franklin',
     wish: { message: 'Joyeux Noël', authorName: 'Franklin' },
   })
 
-  return fills.find(({ args }) => args[0] === 470 && args[2] === 140 && args[3] === 44)?.fillStyle
+  return {
+    ribbon: fills.find(({ args }) => args[0] === 470 && args[2] === 140 && args[3] === 44)?.fillStyle,
+    background: gradients[0],
+  }
 }
 
 afterEach(() => vi.unstubAllGlobals())
 
 describe('couleur des images de vœux', () => {
   it('utilise le rose de marque pour le ruban si une couleur est choisie', async () => {
-    await expect(renderChristmasWish('#E2397E')).resolves.toBe('#E2397E')
+    await expect(renderWish('noel', '#E2397E')).resolves.toMatchObject({ ribbon: '#E2397E' })
   })
 
   it('utilise le rose pour le ruban de Noël par défaut', async () => {
-    await expect(renderChristmasWish(undefined)).resolves.toBe('#E2397E')
+    await expect(renderWish('noel', undefined)).resolves.toMatchObject({
+      ribbon: '#E2397E',
+      background: [[0, '#BE185D'], [1, '#240719']],
+    })
+  })
+
+  it('utilise le bleu pour le ruban du Nouvel An par défaut', async () => {
+    await expect(renderWish('nouvel_an', undefined)).resolves.toMatchObject({
+      ribbon: '#3B82F6',
+      background: [[0, '#1D4ED8'], [1, '#0B1020']],
+    })
   })
 })

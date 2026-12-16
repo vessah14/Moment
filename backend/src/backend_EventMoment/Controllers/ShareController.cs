@@ -128,7 +128,7 @@ namespace backend_EventMoment.Controllers
                 description = "Un message de fête à ouvrir. Réponds en 10 secondes, anonyme ou signé.";
             }
             return Html(200, RedirectPage(title, description,
-                url, url, $"{site}/og/{(noel ? "voeux-noel" : "voeux-nouvel-an")}.png", url, imageType: "image/png"));
+                url, url, $"{site}/og/{(noel ? "voeux-noel" : "voeux-nouvel-an")}.png?v=2", url, imageType: "image/png"));
         }
 
         // Couverture allégée (1200 × 630, JPEG) servie aux robots d'aperçu à la place de la
